@@ -230,9 +230,10 @@
 <script src="config.js"></script>
 <script src="store.js"></script>
 <script>
-const KEY = 'wiaje_v2';
+const KEY = 'wiaje_v3';
 const CATS = [
   {id:'navidad', name:'Navidad',            emo:'🎄', c:'#ff6b6b'},
+  {id:'tramites',name:'Trámites',           emo:'📋', c:'#f2c94c'},
   {id:'pasajes', name:'Pasajes y traslados',emo:'✈️', c:'#5aa9ff'},
   {id:'aloja',   name:'Alojamiento',        emo:'🏠', c:'#b48cff'},
   {id:'compras', name:'Compras',            emo:'🛍️', c:'#ffa94d'},
@@ -240,38 +241,41 @@ const CATS = [
   {id:'bari',    name:'En Bariloche',       emo:'🏔️', c:'#7bd88f'},
 ];
 const SEED = [
-  ['pasajes','Comprar pasaje Pergamino → Buenos Aires','2026-12-22','Urgente: en las fiestas se agotan. Que llegue con margen para la salida del 26.'],
-  ['navidad','Hacer la lista de regalos (a quién y cuánto gastar)','2026-12-21',''],
-  ['navidad','Comprar los regalos de Navidad','2026-12-22','Tienen que estar listos antes de ir a Pergamino.'],
-  ['navidad','Envolver los regalos','2026-12-23',''],
-  ['navidad','Comprar los alimentos para el 24','2026-12-23','Coordinar con la familia qué lleva cada uno.'],
-  ['compras','Zapatillas de trekking','2026-12-22','Comprarlas cuanto antes y usarlas unos días para ablandarlas.'],
-  ['compras','Protector solar, anteojos de sol y gorro','2026-12-23','El sol en la montaña pega fuerte.'],
-  ['compras','Campera rompevientos / impermeable','2026-12-23','Si no tenés. Las noches son frescas aunque sea verano.'],
-  ['compras','Mochila de día y botella reutilizable','2026-12-23','Para las caminatas.'],
-  ['pasajes','Revisar los límites de equipaje (avión y micro)','2026-12-22','Antes de armar la valija.'],
-  ['pasajes','Confirmar horarios de salida del 26/12','2026-12-23',''],
-  ['pasajes','Resolver el traslado al aeropuerto/terminal en Buenos Aires','2026-12-24',''],
-  ['pasajes','Hacer el check-in online','2026-12-25','Suele abrir 24–48 h antes del vuelo.'],
-  ['aloja','Separar la plata para el saldo del alojamiento','2026-12-23','Preguntar qué medio de pago aceptan (efectivo, transferencia).'],
-  ['aloja','Confirmar horario de check-in del alojamiento','2026-12-23',''],
-  ['aloja','Guardar reservas y direcciones sin conexión','2026-12-23','Capturas o PDF en el celu.'],
-  ['valija','Armar la valija antes de ir a Pergamino','2026-12-23','De Pergamino salís directo al viaje.'],
-  ['valija','DNI, tarjetas y algo de efectivo','2026-12-23',''],
-  ['valija','Cargadores y power bank','2026-12-23',''],
-  ['valija','Ropa en capas + abrigo para la noche','2026-12-23',''],
-  ['valija','Traje de baño y toalla','2026-12-23','Para los lagos.'],
-  ['valija','Botiquín básico','2026-12-23','Curitas para ampollas, analgésicos, lo que tomes habitualmente.'],
-  ['bari','Ver el pronóstico extendido','2026-12-25',''],
-  ['bari','Averiguar cómo moverse en la ciudad (colectivos, tarjeta)','2026-12-25',''],
-  ['bari','Armar lista de trekkings y paseos','2026-12-26','Algunas sendas del Parque Nacional piden registrarse antes.'],
+  ["t01", "pasajes", "Comprar pasaje Pergamino → Buenos Aires", "2026-12-21", "En un rato, antes de que se agoten. Que llegue con margen para la salida del 26."],
+  ["t26", "tramites", "Darme de baja en el gimnasio", "2026-12-21", "Al salir del trabajo (16 h)."],
+  ["t02", "navidad", "Hacer la lista de regalos (a quién y cuánto gastar)", "2026-12-21", "Antes de ir a La Reina."],
+  ["t03", "navidad", "Buscar los regalos en La Reina", "2026-12-21", "Después del gimnasio."],
+  ["t06", "compras", "Zapatillas de trekking", "2026-12-21", "Si llegás después de La Reina. Si no, martes a la tarde. Usarlas unos días para ablandarlas."],
+  ["t10", "pasajes", "Revisar los límites de equipaje (avión y micro)", "2026-12-22", "Antes de armar el bolso."],
+  ["t07", "compras", "Protector solar, anteojos de sol y gorro", "2026-12-23", "Martes o miércoles después de las 16 h. El sol en la montaña pega fuerte."],
+  ["t08", "compras", "Campera rompevientos / impermeable", "2026-12-23", "Martes o miércoles después de las 16 h, si no tenés. Las noches son frescas."],
+  ["t09", "compras", "Mochila de día y botella reutilizable", "2026-12-23", "Martes o miércoles después de las 16 h."],
+  ["t05", "navidad", "Comprar los alimentos para el 24", "2026-12-23", "Antes del jueves: el 24 salís de casa a las 12. Coordinar con la familia qué lleva cada uno."],
+  ["t04", "navidad", "Envolver los regalos", "2026-12-23", ""],
+  ["t11", "pasajes", "Confirmar horarios de salida del 26/12", "2026-12-23", ""],
+  ["t14", "aloja", "Separar la plata para el saldo del alojamiento", "2026-12-23", "Preguntar qué medio de pago aceptan (efectivo, transferencia)."],
+  ["t15", "aloja", "Confirmar horario de check-in del alojamiento", "2026-12-23", ""],
+  ["t16", "aloja", "Guardar reservas y direcciones sin conexión", "2026-12-23", "Capturas o PDF en el celu."],
+  ["t17", "valija", "Armar el bolso", "2026-12-23", "Martes o miércoles a la tarde. Va todo junto: Navidad en Pergamino y Bariloche, sin volver a casa."],
+  ["t18", "valija", "DNI, tarjetas y algo de efectivo", "2026-12-23", ""],
+  ["t19", "valija", "Cargadores y power bank", "2026-12-23", ""],
+  ["t20", "valija", "Ropa en capas + abrigo para la noche", "2026-12-23", ""],
+  ["t21", "valija", "Traje de baño y toalla", "2026-12-23", "Para los lagos."],
+  ["t22", "valija", "Botiquín básico", "2026-12-23", "Curitas para ampollas, analgésicos, lo que tomes habitualmente."],
+  ["t27", "valija", "Dejar todo listo en la puerta", "2026-12-23", "Miércoles a la noche, con los regalos. El jueves tenés solo media hora en casa."],
+  ["t28", "pasajes", "Salir para la terminal con todo (micro a Pergamino 13 h)", "2026-12-24", "Salís del trabajo 11 h · llegás a casa 11:30 · salís 12:00 · micro 13:00."],
+  ["t12", "pasajes", "Resolver el traslado al aeropuerto/terminal en Buenos Aires", "2026-12-24", ""],
+  ["t13", "pasajes", "Hacer el check-in online", "2026-12-25", "Suele abrir 24–48 h antes del vuelo."],
+  ["t23", "bari", "Ver el pronóstico extendido", "2026-12-25", ""],
+  ["t24", "bari", "Averiguar cómo moverse en la ciudad (colectivos, tarjeta)", "2026-12-25", ""],
+  ["t25", "bari", "Armar lista de trekkings y paseos", "2026-12-26", "Algunas sendas del Parque Nacional piden registrarse antes."],
 ];
 
 const uid = () => 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 // u = cuándo se cambió por última vez (ms). Las tareas de arranque tienen los mismos ID que la planilla.
 function fresh(u = 0){
   return {trip:{dest:'Bariloche', start:'2026-12-26', end:'2027-01-08'}, tripU: u,
-          tasks: SEED.map(([c,t,d,n], i) => ({id:'t' + String(i+1).padStart(2,'0'), c, t, d, n, done:false, doneAt:null, u})),
+          tasks: SEED.map(([id,c,t,d,n]) => ({id, c, t, d, n, done:false, doneAt:null, u})),
           gone:{}, lastSync:0};
 }
 let S;
