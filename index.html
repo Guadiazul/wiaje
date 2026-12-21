@@ -130,6 +130,29 @@
   .day.past{background:color-mix(in srgb,var(--lake) 30%,transparent);color:var(--tx)}
   .day.now{background:var(--sun);color:#1a0f05;font-weight:700}
 
+  /* Horarios */
+  .next{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,rgba(255,138,61,.22),rgba(255,138,61,.08));border:1px solid rgba(255,138,61,.45);
+    border-radius:18px;padding:14px;margin:4px 0 12px;width:100%;text-align:left}
+  .next .ico{font-size:28px;width:48px;height:48px;border-radius:14px;background:rgba(255,138,61,.18);display:grid;place-items:center;flex:none}
+  .next .lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--sun);font-weight:700}
+  .next .tt{font-weight:700;margin-top:2px;line-height:1.25}
+  .next .when{font-size:13.5px;color:var(--mute);margin-top:3px}
+  .next .when b{color:var(--tx)}
+  .next.big{display:block;padding:18px}
+  .next.big .row{display:flex;gap:14px;align-items:center}
+  .next.big .clock{font-family:"DM Serif Display",serif;font-size:40px;line-height:1;margin-top:12px}
+  .next.big .cd{display:inline-block;margin-top:8px;background:var(--sun);color:#1a0f05;font-weight:700;font-size:13px;padding:5px 10px;border-radius:99px}
+  .hcard{display:flex;gap:12px;background:var(--card);border-radius:16px;padding:13px 14px;margin:8px 0;align-items:flex-start}
+  .hcard.past{opacity:.45}
+  .hcard .hr{font-family:"DM Serif Display",serif;font-size:24px;line-height:1;min-width:62px;color:var(--sun);padding-top:2px}
+  .hcard .hr small{display:block;font-family:Figtree,sans-serif;font-size:11px;color:var(--mute);margin-top:4px}
+  .hcard .body{flex:1;min-width:0}
+  .hcard .cal{flex:none;width:38px;height:38px;border-radius:12px;background:var(--card2);display:grid;place-items:center;font-size:18px;text-decoration:none}
+  .hchip{display:inline-flex;gap:4px;align-items:center;background:rgba(255,138,61,.14);color:var(--sun);border-radius:99px;padding:2px 8px;font-size:12px;font-weight:600}
+  .hlist{margin:6px 0 4px}
+  .hlist .hcard{background:var(--card);margin:6px 0}
+  .linkbtn{display:block;margin:14px auto 0;color:var(--mute);font-size:14px;padding:8px;text-decoration:underline}
+
   /* Barra de abajo */
   nav{position:fixed;left:12px;right:12px;bottom:calc(12px + var(--safe-b));background:rgba(27,49,71,.92);backdrop-filter:blur(14px);
     -webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;display:flex;align-items:center;justify-content:space-around;height:66px;z-index:10}
@@ -159,7 +182,8 @@
     padding:12px 16px;border-radius:14px;font-weight:600;font-size:14px;display:flex;gap:14px;align-items:center;opacity:0;pointer-events:none;
     transition:all .25s;z-index:30;max-width:calc(100% - 32px)}
   .toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-  .toast button{color:var(--sun);font-weight:700;filter:brightness(.8)}
+  .toast button{color:var(--sun);font-weight:700;filter:brightness(.8);white-space:nowrap}
+  .toast span{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -194,6 +218,7 @@
 <main>
   <section class="view on" id="v-hoy">
     <div id="loginBox"></div>
+    <div id="nextBox"></div>
     <div class="chips" id="chipsHoy"></div>
     <div id="listHoy"></div>
   </section>
@@ -204,6 +229,9 @@
     <button class="chip" id="backCat" style="margin:4px 0 8px">‹ Listas</button>
     <div id="catHead"></div>
     <div id="listCat"></div>
+  </section>
+  <section class="view" id="v-hor">
+    <div id="horas"></div>
   </section>
   <section class="view" id="v-viaje">
     <div id="viaje"></div>
@@ -217,10 +245,10 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Listas</button>
   <button class="add" id="addBtn" aria-label="Agregar">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button data-go="hor">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Horarios</button>
   <button data-go="viaje">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6-11 4 7 2-3 6 7z"/><circle cx="17" cy="6" r="2.5"/></svg>Viaje</button>
-  <button id="todoBtn" data-go="todas">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>Hechas</button>
 </nav>
 
 <div class="scrim" id="scrim"></div>
@@ -271,16 +299,29 @@ const SEED = [
   ["t25", "bari", "Armar lista de trekkings y paseos", "2026-12-26", "Algunas sendas del Parque Nacional piden registrarse antes."],
 ];
 
+const TIPOS = [
+  {id:'Vuelo',       emo:'✈️'},
+  {id:'Micro',       emo:'🚌'},
+  {id:'Check-in',    emo:'🧾'},
+  {id:'Alojamiento', emo:'🏠'},
+  {id:'Otro',        emo:'📌'},
+];
+const tipo = id => TIPOS.find(x => x.id === id) || TIPOS[4];
+const SEED_H = [
+  ['h01','Otro','Salir de casa para la terminal','2026-12-24','12:00','','Con el bolso y los regalos.','t28'],
+  ['h02','Micro','Micro Rosario → Pergamino','2026-12-24','13:00','Terminal de Ómnibus Rosario','','t28'],
+];
+const freshH = (u = 0) => SEED_H.map(([id,tipo,t,d,h,l,n,task]) => ({id, tipo, t, d, h, l, n, task, u}));
 const uid = () => 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 // u = cuándo se cambió por última vez (ms). Las tareas de arranque tienen los mismos ID que la planilla.
 function fresh(u = 0){
   return {trip:{dest:'Bariloche', start:'2026-12-26', end:'2027-01-08'}, tripU: u,
           tasks: SEED.map(([id,c,t,d,n]) => ({id, c, t, d, n, done:false, doneAt:null, u})),
-          gone:{}, lastSync:0};
+          hor: freshH(u), gone:{}, lastSync:0};
 }
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || fresh(); } catch(e){ S = fresh(); }
-S.gone = S.gone || {}; S.lastSync = S.lastSync || 0; S.tripU = S.tripU || 0;
+S.gone = S.gone || {}; S.lastSync = S.lastSync || 0; S.tripU = S.tripU || 0; S.hor = S.hor || freshH();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
 save();
 
@@ -308,24 +349,30 @@ function renderLoginBox(){
   </div>`;
 }
 
-// Junta lo del celu con lo de la planilla: gana lo último que se cambió.
-function merge(remote){
-  const local = new Map(S.tasks.map(t => [t.id, t]));
+// Junta lo del celu con lo de la planilla: gana lo último que se cambió (columna Actualizado).
+function mergeList(localList, remoteList, conv){
+  const local = new Map(localList.map(t => [t.id, t]));
   const out = [], seen = new Set();
   let push = false;
-  for (const r of remote.tasks){
+  for (const r of remoteList){
     if (!r.id){ r.id = uid(); push = true; }            // fila agregada a mano en la planilla
     seen.add(r.id);
     if (S.gone[r.id] != null && S.gone[r.id] >= r.u){ push = true; continue; }   // la borraste en el celu
     const l = local.get(r.id);
     if (l && l.u > r.u){ out.push(l); push = true; }
-    else out.push({id:r.id, c:catByName(r.cat), t:r.t, d:r.d, n:r.n, done:r.done, doneAt:r.doneAt, u:r.u});
+    else out.push(conv(r));
   }
-  for (const l of S.tasks) if (!seen.has(l.id) && l.u > S.lastSync){ out.push(l); push = true; }  // nuevas sin subir
+  for (const l of localList) if (!seen.has(l.id) && l.u > S.lastSync){ out.push(l); push = true; }  // nuevas sin subir
+  return {list: out, push};
+}
+function merge(remote){
+  const t = mergeList(S.tasks, remote.tasks, r => ({id:r.id, c:catByName(r.cat), t:r.t, d:r.d, n:r.n, done:r.done, doneAt:r.doneAt, u:r.u}));
+  const h = mergeList(S.hor, remote.hor || [], r => ({id:r.id, tipo:tipo(r.tipo).id, t:r.t, d:r.d, h:r.h, l:r.l, n:r.n, task:r.task, u:r.u}));
+  let push = t.push || h.push;
   let trip = S.trip, tripU = S.tripU;
   if (S.tripU > remote.trip.u || !remote.trip.dest) push = true;
   else { trip = {dest:remote.trip.dest, start:remote.trip.start || S.trip.start, end:remote.trip.end || S.trip.end}; tripU = remote.trip.u; }
-  return {tasks:out, trip, tripU, push};
+  return {tasks:t.list, hor:h.list, trip, tripU, push};
 }
 
 async function sync(){
@@ -336,10 +383,10 @@ async function sync(){
     const remote = await Store.cargar();
     const m = merge(remote);
     const snap = Date.now();
-    S.tasks = m.tasks; S.trip = m.trip; S.tripU = m.tripU;
+    S.tasks = m.tasks; S.hor = m.hor; S.trip = m.trip; S.tripU = m.tripU;
     save(); render();
     if (m.push){
-      await Store.guardarTodo(S.tasks.map(t => Object.assign({}, t, {cat: cat(t.c).name})), Object.assign({u:S.tripU}, S.trip));
+      await Store.guardarTodo(S.tasks.map(t => Object.assign({}, t, {cat: cat(t.c).name})), Object.assign({u:S.tripU}, S.trip), S.hor);
     }
     for (const id in S.gone) if (S.gone[id] <= snap) delete S.gone[id];
     S.lastSync = snap; save();
@@ -388,6 +435,67 @@ const cat = id => CATS.find(c => c.id === id) || CATS[0];
 const buzz = () => { try { navigator.vibrate && navigator.vibrate(12); } catch(e){} };
 const $ = id => document.getElementById(id);
 
+/* Horarios: fecha y hora, cuenta regresiva y calendario */
+function hTime(h){ const [y,m,d] = h.d.split('-').map(Number); const [hh,mm] = (h.h || '23:59').split(':').map(Number); return new Date(y, m-1, d, hh, mm).getTime(); }
+const horOrden = (a, b) => (a.d + (a.h||'99')).localeCompare(b.d + (b.h||'99'));
+const upcoming = () => S.hor.filter(h => h.d && hTime(h) >= Date.now() - 15*60e3).sort(horOrden);
+function until(ms){
+  const m = Math.round((ms - Date.now()) / 60e3);
+  if (m < 0) return 'ahora';
+  if (m < 60) return `en ${m} min`;
+  const hs = Math.floor(m / 60);
+  if (hs < 24) return `en ${hs} h${m % 60 ? ' ' + (m % 60) + ' min' : ''}`;
+  const d = Math.round(hs / 24);
+  return d === 1 ? 'mañana' : `en ${d} días`;
+}
+function whenTxt(h){
+  const k = diff(today(), h.d);
+  const dia = k === 0 ? 'Hoy' : k === 1 ? 'Mañana' : `${DIAS[parse(h.d).getDay()]} ${parse(h.d).getDate()}`;
+  return `${dia}${h.h ? ' · ' + h.h + ' h' : ''}`;
+}
+function calUrl(h){
+  const ymd = h.d.replace(/-/g, '');
+  let dates;
+  if (h.h){
+    const st = new Date(hTime(h)), en = new Date(hTime(h) + 60*60e3);
+    const f = d => `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+    dates = f(st) + '/' + f(en);
+  } else dates = ymd + '/' + addDays(h.d, 1).replace(/-/g, '');
+  return 'https://calendar.google.com/calendar/render?' + new URLSearchParams({
+    action:'TEMPLATE', text: tipo(h.tipo).emo + ' ' + h.t, dates, ctz:'America/Argentina/Buenos_Aires',
+    location: h.l || '', details: (h.n ? h.n + '\n\n' : '') + 'Desde Wiaje: https://guadiazul.github.io/wiaje/',
+  });
+}
+function hcardHTML(h, showTask = true){
+  const past = hTime(h) < Date.now() - 15*60e3, tk = h.task && S.tasks.find(t => t.id === h.task);
+  return `<div class="hcard ${past?'past':''}" data-hor="${h.id}">
+    <div class="hr">${h.h ? esc(h.h) : '—'}<small>${tipo(h.tipo).emo} ${esc(h.tipo)}</small></div>
+    <div class="body">
+      <div class="t">${esc(h.t)}</div>
+      ${h.l ? `<div class="n">📍 ${esc(h.l)}</div>` : ''}
+      ${h.n ? `<div class="n">${esc(h.n)}</div>` : ''}
+      <div class="meta">${past ? 'Ya pasó' : `<span>${until(hTime(h))}</span>`}${showTask && tk ? `<span>· de «${esc(tk.t)}»</span>` : ''}</div>
+    </div>
+    ${past ? '' : `<a class="cal" href="${calUrl(h)}" target="_blank" rel="noopener" data-cal="1" aria-label="Agregar al calendario">📅</a>`}
+  </div>`;
+}
+function nextHTML(big = false){
+  const h = upcoming()[0];
+  if (!h) return '';
+  if (!big) return `<button class="next" data-go="hor">
+      <div class="ico">${tipo(h.tipo).emo}</div>
+      <div style="min-width:0"><div class="lbl">🔔 Próximo horario</div><div class="tt">${esc(h.t)}</div>
+      <div class="when"><b>${esc(whenTxt(h))}</b> · ${until(hTime(h))}${h.l ? ' · ' + esc(h.l) : ''}</div></div></button>`;
+  return `<div class="next big" data-hor="${h.id}">
+      <div class="row"><div class="ico">${tipo(h.tipo).emo}</div>
+        <div style="min-width:0"><div class="lbl">Lo próximo</div><div class="tt">${esc(h.t)}</div>
+        <div class="when">${esc(whenTxt(h))}${h.l ? ' · 📍 ' + esc(h.l) : ''}</div></div></div>
+      ${h.h ? `<div class="clock">${esc(h.h)}</div>` : ''}
+      <span class="cd">${until(hTime(h))}</span>
+      ${h.n ? `<p style="color:var(--mute);font-size:14px;margin:10px 0 0">${esc(h.n)}</p>` : ''}
+    </div>`;
+}
+
 /* Estado de la interfaz */
 let view = 'hoy', filter = 'todas', openCat = null;
 
@@ -420,12 +528,14 @@ function taskHTML(t, showCat = true){
       <div class="meta">
         ${showCat ? `<span class="cat">${c.emo} ${esc(c.name)}</span>` : ''}
         ${t.d ? `<span class="${late?'late':''}">${late ? 'Era para el ' : ''}${short(t.d)}</span>` : ''}
+        ${S.hor.filter(h => h.task === t.id).sort(horOrden).map(h => `<span class="hchip">${tipo(h.tipo).emo} ${h.h ? esc(h.h) : short(h.d)}</span>`).join('')}
       </div>
     </div>
   </div>`;
 }
 
 function renderHoy(){
+  $('nextBox').innerHTML = nextHTML();
   const chips = [{id:'todas', name:'Todas', emo:''}, ...CATS];
   $('chipsHoy').innerHTML = chips.map(c => {
     const n = S.tasks.filter(t => !t.done && (c.id==='todas' || t.c===c.id)).length;
@@ -435,7 +545,8 @@ function renderHoy(){
   const pend = S.tasks.filter(t => !t.done && (filter==='todas' || t.c===filter))
     .sort((a,b) => (a.d||'9999').localeCompare(b.d||'9999'));
   if (!pend.length){
-    $('listHoy').innerHTML = `<div class="empty"><div class="big">🎉</div><p><b>¡No te queda nada pendiente${filter!=='todas' ? ' acá' : ''}!</b><br>A disfrutar del viaje.</p></div>`;
+    $('listHoy').innerHTML = `<div class="empty"><div class="big">🎉</div><p><b>¡No te queda nada pendiente${filter!=='todas' ? ' acá' : ''}!</b><br>A disfrutar del viaje.</p></div>`
+      + (S.tasks.some(t => t.done) ? `<button class="linkbtn" data-go="todas">Ver las hechas</button>` : '');
     return;
   }
   const groups = [];
@@ -445,17 +556,20 @@ function renderHoy(){
     if (!last || last.g !== g) groups.push(last = {g, items:[]});
     last.items.push(t);
   }
+  const nd = S.tasks.filter(t => t.done).length;
   $('listHoy').innerHTML = groups.map(g => `
     <div class="group ${g.g==='Atrasadas'?'late':''} ${g.g==='Hoy'?'today':''}"><h3>${esc(g.g)}</h3><span>${g.items.length}</span></div>
-    ${g.items.map(t => taskHTML(t, filter==='todas')).join('')}`).join('');
+    ${g.items.map(t => taskHTML(t, filter==='todas')).join('')}`).join('')
+    + (nd ? `<button class="linkbtn" data-go="todas">Ver las ${nd} hechas</button>` : '');
 }
 
 function renderTodas(){
+  $('nextBox').innerHTML = '';
   const done = S.tasks.filter(t => t.done).sort((a,b) => (b.doneAt||0) - (a.doneAt||0));
   $('listHoy').innerHTML = done.length
     ? `<div class="group"><h3>Ya hechas</h3><span>${done.length}</span></div>` + done.map(t => taskHTML(t)).join('')
     : `<div class="empty"><div class="big">🧭</div><p>Todavía no tachaste nada.<br>Tocá el círculo de una tarea cuando la termines.</p></div>`;
-  $('chipsHoy').innerHTML = '';
+  $('chipsHoy').innerHTML = `<button class="chip" data-go="hoy">‹ Pendientes</button>`;
 }
 
 function renderListas(){
@@ -527,6 +641,24 @@ function renderViaje(){
     </div>`;
 }
 
+function renderHor(){
+  const all = [...S.hor].sort(horOrden);
+  const fut = all.filter(h => !h.d || hTime(h) >= Date.now() - 15*60e3), past = all.filter(h => h.d && hTime(h) < Date.now() - 15*60e3);
+  const groups = [];
+  for (const h of fut){
+    const g = h.d ? dayLabel(h.d) : 'Sin fecha';
+    let last = groups[groups.length-1];
+    if (!last || last.g !== g) groups.push(last = {g, items:[]});
+    last.items.push(h);
+  }
+  $('horas').innerHTML = nextHTML(true)
+    + (fut.length ? groups.map(g => `<div class="group ${g.g==='Hoy'?'today':''}"><h3>${esc(g.g)}</h3><span>${g.items.length}</span></div>${g.items.map(h => hcardHTML(h)).join('')}`).join('')
+      : `<div class="empty"><div class="big">🕐</div><p>No hay horarios por venir.<br>Cargalos desde una tarea (vuelo, micro, check-in…) o con el botón de abajo.</p></div>`)
+    + `<button class="btn ghost" id="addHor">+ Agregar horario</button>`
+    + `<p style="color:var(--mute);font-size:13px;text-align:center;margin:12px 8px 0;line-height:1.4">Tocá 📅 para pasarlo al calendario del celu: así te avisa aunque Wiaje esté cerrada.</p>`
+    + (past.length ? `<div class="group" style="margin-top:22px"><h3>Ya pasaron</h3><span>${past.length}</span></div>${past.reverse().map(h => hcardHTML(h)).join('')}` : '');
+}
+
 function render(){
   renderHeader();
   document.querySelectorAll('.view').forEach(v => v.classList.remove('on'));
@@ -536,17 +668,19 @@ function render(){
   if (view === 'listas'){ $('v-listas').classList.add('on'); renderListas(); }
   if (view === 'cat'){ $('v-cat').classList.add('on'); renderCat(); }
   if (view === 'viaje'){ $('v-viaje').classList.add('on'); renderViaje(); }
+  if (view === 'hor'){ $('v-hor').classList.add('on'); renderHor(); }
 }
 
 /* Aviso con deshacer */
 let toastTimer, undoFn;
-function toast(msg, undo){
+function toast(msg, undo, label = 'Deshacer'){
   $('toastTx').textContent = msg;
   undoFn = undo;
+  $('toastBtn').textContent = label;
   $('toastBtn').style.display = undo ? '' : 'none';
   $('toast').classList.add('on');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => $('toast').classList.remove('on'), 4000);
+  toastTimer = setTimeout(() => $('toast').classList.remove('on'), undo && label !== 'Deshacer' ? 7000 : 4000);
 }
 $('toastBtn').onclick = () => { if (undoFn) undoFn(); $('toast').classList.remove('on'); };
 
@@ -588,6 +722,9 @@ function openSheet(task, presetCat){
     <label class="f">Nota (opcional)</label>
     <textarea class="in" id="sN" rows="2" placeholder="Detalles, dónde comprarlo…">${esc(t.n)}</textarea>
     <button class="btn" id="sSave">${isNew ? 'Agregar' : 'Guardar cambios'}</button>
+    ${isNew ? '' : `<label class="f">🕐 Horarios de esta tarea</label>
+      <div class="hlist">${S.hor.filter(h => h.task === t.id).sort(horOrden).map(h => hcardHTML(h, false)).join('') || '<p style="color:var(--mute);font-size:14px;margin:0">Cuando averigües horarios (vuelo, micro, check-in…), cargalos acá y quedan como aviso.</p>'}</div>
+      <button class="btn ghost" id="sAddHor">+ Cargar horario</button>`}
     ${isNew ? '' : `<div class="btns"><button class="btn ghost" id="sToggle">${t.done ? 'Marcar como pendiente' : 'Marcar como hecha'}</button><button class="btn danger" id="sDel">Borrar</button></div>`}`;
   let selC = t.c, selD = t.d || '';
   const pickC = $('sC'), pickD = $('sD'), dateIn = $('sDate');
@@ -602,6 +739,7 @@ function openSheet(task, presetCat){
     changed(); closeSheet(); render(); toast(isNew ? 'Agregada ✓' : 'Guardado ✓');
   };
   if (!isNew){
+    $('sAddHor').onclick = () => openHor(null, task.id);
     $('sToggle').onclick = () => { closeSheet(); toggle(task.id); };
     $('sDel').onclick = () => {
       const i = S.tasks.indexOf(task); S.tasks.splice(i, 1); S.gone[task.id] = Date.now(); changed(); closeSheet(); render();
@@ -611,13 +749,60 @@ function openSheet(task, presetCat){
   $('scrim').classList.add('on'); $('sheet').classList.add('on');
   if (isNew) setTimeout(() => $('sT').focus(), 320);
 }
+function openHor(hor, taskId){
+  const isNew = !hor;
+  const tk = S.tasks.find(t => t.id === (hor ? hor.task : taskId));
+  const h = hor || {tipo: /vuelo|check/i.test(tk ? tk.t : '') ? (/check-in del aloj/i.test(tk.t) ? 'Alojamiento' : /check/i.test(tk.t) ? 'Check-in' : 'Vuelo') : /micro|terminal|pasaje/i.test(tk ? tk.t : '') ? 'Micro' : /aloja/i.test(tk ? tk.t : '') ? 'Alojamiento' : 'Otro',
+                    t:'', d: tk && tk.d && diff(today(), tk.d) >= 0 ? tk.d : today(), h:'', l:'', n:'', task: taskId || ''};
+  $('sheet').innerHTML = `
+    <div class="grab"></div>
+    <h2>${isNew ? 'Nuevo horario' : 'Editar horario'}</h2>
+    ${tk ? `<p style="color:var(--mute);font-size:14px;margin:0">De la tarea «${esc(tk.t)}»</p>` : ''}
+    <label class="f">Tipo</label>
+    <div class="pick" id="hK">${TIPOS.map(k => `<button data-v="${k.id}" class="${h.tipo===k.id?'on':''}">${k.emo} ${k.id}</button>`).join('')}</div>
+    <label class="f">¿Qué es?</label>
+    <input class="in" id="hT" value="${esc(h.t)}" placeholder="Ej: Vuelo Aeroparque → Bariloche" autocomplete="off">
+    <div class="row2">
+      <div><label class="f">Fecha</label><input class="in" type="date" id="hD" value="${h.d||''}"></div>
+      <div><label class="f">Hora</label><input class="in" type="time" id="hH" value="${h.h||''}" style="min-height:46px;color-scheme:dark"></div>
+    </div>
+    <label class="f">Lugar (opcional)</label>
+    <input class="in" id="hL" value="${esc(h.l)}" placeholder="Ej: Aeroparque, terminal, dirección…">
+    <label class="f">Nota (opcional)</label>
+    <textarea class="in" id="hN" rows="2" placeholder="Código de reserva, empresa, número de vuelo, plataforma…">${esc(h.n)}</textarea>
+    <button class="btn" id="hSave">${isNew ? 'Guardar horario' : 'Guardar cambios'}</button>
+    ${isNew ? '' : `<div class="btns"><a class="btn ghost" style="text-align:center;text-decoration:none" href="${calUrl(h)}" target="_blank" rel="noopener">📅 Al calendario</a><button class="btn danger" id="hDel">Borrar</button></div>`}`;
+  let selK = h.tipo;
+  $('hK').onclick = e => { const b = e.target.closest('button'); if (!b) return; selK = b.dataset.v; $('hK').querySelectorAll('button').forEach(x => x.classList.toggle('on', x===b)); };
+  $('hSave').onclick = () => {
+    const t = $('hT').value.trim(), d = $('hD').value;
+    if (!t){ $('hT').focus(); $('hT').style.borderColor = 'var(--danger)'; return; }
+    if (!d){ $('hD').focus(); $('hD').style.borderColor = 'var(--danger)'; return; }
+    const data = {tipo:selK, t, d, h:$('hH').value, l:$('hL').value.trim(), n:$('hN').value.trim(), u:Date.now()};
+    let saved;
+    if (isNew){ saved = Object.assign({id:uid(), task: h.task}, data); S.hor.push(saved); }
+    else saved = Object.assign(hor, data);
+    changed(); closeSheet(); render();
+    if (isNew && tk && !tk.done) toast('Horario guardado ✓', () => { if (!tk.done) toggle(tk.id); }, 'Tarea hecha ✓');
+    else toast('Horario guardado ✓');
+  };
+  if (!isNew) $('hDel').onclick = () => {
+    const i = S.hor.indexOf(hor); S.hor.splice(i, 1); S.gone[hor.id] = Date.now(); changed(); closeSheet(); render();
+    toast('Horario borrado', () => { delete S.gone[hor.id]; hor.u = Date.now(); S.hor.splice(Math.min(i, S.hor.length), 0, hor); changed(); render(); });
+  };
+  $('scrim').classList.add('on'); $('sheet').classList.add('on');
+  if (isNew) setTimeout(() => $('hT').focus(), 320);
+}
 function closeSheet(){ $('scrim').classList.remove('on'); $('sheet').classList.remove('on'); document.activeElement && document.activeElement.blur(); }
 $('scrim').onclick = closeSheet;
-$('addBtn').onclick = () => { buzz(); openSheet(null, view==='cat' ? openCat : null); };
+$('addBtn').onclick = () => { buzz(); if (view === 'hor') openHor(null, ''); else openSheet(null, view==='cat' ? openCat : null); };
 
 /* Toques */
 document.addEventListener('click', e => {
+  if (e.target.closest('[data-cal]')) return;   // el enlace al calendario se abre solo
   const chk = e.target.closest('[data-check]'); if (chk){ toggle(chk.dataset.check); return; }
+  const ho = e.target.closest('[data-hor]'); if (ho){ openHor(S.hor.find(h => h.id === ho.dataset.hor)); return; }
+  if (e.target.id === 'addHor'){ openHor(null, ''); return; }
   const ed = e.target.closest('[data-edit]'); if (ed){ openSheet(S.tasks.find(t => t.id === ed.dataset.edit)); return; }
   const go = e.target.closest('[data-go]'); if (go){ view = go.dataset.go; window.scrollTo({top:0}); render(); return; }
   const f = e.target.closest('[data-filter]'); if (f){ filter = f.dataset.filter; render(); return; }
@@ -643,7 +828,7 @@ document.addEventListener('click', e => {
     const now = Date.now(), gone = {};
     S.tasks.forEach(t => { gone[t.id] = now; });
     const old = S;
-    S = fresh(now); S.gone = gone; S.tasks.forEach(t => delete S.gone[t.id]); S.lastSync = old.lastSync;
+    S = fresh(now); S.gone = gone; S.tasks.forEach(t => delete S.gone[t.id]); S.lastSync = old.lastSync; S.hor = old.hor;
     view = 'hoy'; changed(); render();
     toast('Lista restablecida');
   }
@@ -666,6 +851,8 @@ function openApps(){
 document.addEventListener('visibilitychange', () => { if (!document.hidden){ render(); renderSync(); if (Store.logueado()) sync(); } });
 window.addEventListener('online', () => { if (Store.logueado()) sync(); });
 window.addEventListener('offline', () => { if (Store.logueado()) setSync('offline'); });
+
+setInterval(() => { if (!document.hidden && !$('sheet').classList.contains('on') && (view === 'hoy' || view === 'hor')) render(); }, 60e3);
 
 render();
 loginErr = Store.errorRedir();
