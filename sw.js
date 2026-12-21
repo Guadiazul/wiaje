@@ -1,6 +1,6 @@
 // Primero la red; si no hay conexión, lo guardado. Así la app abre sin internet.
 // Solo guarda los archivos de la app y las tipografías: nunca lo que viene de la planilla ni de Google.
-const CACHE = 'wiaje-v8';
+const CACHE = 'wiaje-v9';
 const CORE = ['./', 'index.html', 'config.js', 'store.js', 'wawapps.css', 'wawapps.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon.png', 'icons/banner-wiaje.png'];
 
 self.addEventListener('install', e => {
