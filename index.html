@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-app="wiaje">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -13,7 +13,8 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="wawapps.css" as="style">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
   :root{
@@ -29,7 +30,7 @@
   input,textarea{font:inherit;color:var(--tx)}
 
   /* Encabezado */
-  header{padding:calc(16px + var(--safe-t)) 20px 8px;position:relative;overflow:hidden}
+  header{padding:calc(16px + var(--safe-t)) 16px 8px;position:relative;overflow:hidden}
   .brand{display:flex;align-items:center;gap:10px}
   .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
   .top-r{display:flex;align-items:center;gap:8px}
@@ -51,7 +52,6 @@
   .app .sub{font-size:13px;color:var(--mute)}
   .app .go{margin-left:auto;color:var(--mute);font-size:20px}
   .app.here{outline:1.5px solid var(--sun)}
-  .brand{margin-left:-20px}
   .brand img{height:62px;width:auto;display:block}
   .brand h1{margin:0;line-height:0}
   .hero{margin:18px 0 6px;display:flex;align-items:center;gap:18px}
@@ -193,12 +193,12 @@
 </head>
 <body>
 
-<header>
-  <div class="top">
-    <div class="brand"><h1><img src="icons/banner-wiaje.png" alt="Wiaje"></h1></div>
-    <div class="top-r">
-      <button class="sync" id="sync"></button>
-      <button class="appsbtn" id="appsBtn" aria-label="Tus apps">
+<header class="wa-header">
+  <div class="top wa-top">
+    <div class="brand wa-banner"><h1><img src="icons/banner-wiaje.png" alt="Wiaje"></h1></div>
+    <div class="top-r wa-actions">
+      <button class="sync wa-pill" id="sync"></button>
+      <button class="appsbtn wa-hbtn" id="appsBtn" data-wa-apps aria-label="Tus apps">
         <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="5" r="2.2"/><circle cx="12" cy="5" r="2.2"/><circle cx="19" cy="5" r="2.2"/><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="12" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/></svg>
       </button>
     </div>
@@ -243,22 +243,22 @@
   </section>
 </main>
 
-<nav>
-  <button data-go="hoy" class="on">
+<nav class="wa-tabbar wa-tabs">
+  <button data-go="hoy" class="wa-tab on">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Pendientes</button>
-  <button data-go="listas">
+  <button data-go="listas" class="wa-tab">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Listas</button>
-  <button class="add" id="addBtn" aria-label="Agregar">
+  <button class="add wa-fab" id="addBtn" aria-label="Agregar">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-  <button data-go="hor">
+  <button data-go="hor" class="wa-tab">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Horarios</button>
-  <button data-go="viaje">
+  <button data-go="viaje" class="wa-tab">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6-11 4 7 2-3 6 7z"/><circle cx="17" cy="6" r="2.5"/></svg>Viaje</button>
 </nav>
 
 <div class="scrim" id="scrim"></div>
-<div class="sheet" id="sheet"></div>
-<div class="toast" id="toast"><span id="toastTx"></span><button id="toastBtn">Deshacer</button></div>
+<div class="sheet wa-sheet" id="sheet"></div>
+<div class="toast wa-toast" id="toast"><span id="toastTx"></span><button id="toastBtn">Deshacer</button></div>
 
 <script src="config.js"></script>
 <script src="store.js"></script>
@@ -345,11 +345,11 @@ function renderSync(){
 function renderLoginBox(){
   const box = $('loginBox'); if (!box) return;
   if (Store.logueado()) { box.innerHTML = ''; return; }
-  box.innerHTML = `<div class="login">
+  box.innerHTML = `<div class="login wa-login">
     <b>Conectá tu cuenta de Google</b>
     <p>Así las tareas se guardan en tu planilla <i>Wiaje</i> y quedás adentro de WASTOS y Witácora con el mismo login. Mientras tanto, todo se guarda en el celu.</p>
-    <button class="gbtn" id="loginBtn"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Entrar con Google</button>
-    <button class="alt" id="loginAlt">¿No se abre la ventana? Entrar sin ventana</button>
+    <button class="gbtn wa-btn" id="loginBtn"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Entrar con Google</button>
+    <button class="alt wa-alt" id="loginAlt">¿No se abre la ventana? Entrar sin ventana</button>
     ${loginErr ? `<div class="err">${esc(loginErr)}</div>` : ''}
   </div>`;
 }
@@ -823,7 +823,7 @@ document.addEventListener('click', e => {
   if (e.target.id === 'loginAlt'){ Store.redireccion(); return; }
   if (e.target.id === 'sync'){ if (Store.logueado()) sync(); else { view = 'hoy'; render(); doLogin(); } return; }
   if (e.target.id === 'syncNow'){ sync(); return; }
-  if (e.target.closest('#appsBtn')){ openApps(); return; }
+  if (e.target.closest('#appsBtn')){ Wawapps.open(); return; }
   if (e.target.id === 'logout'){
     if (!confirm('¿Cerrar sesión? Se cierra también en WASTOS y Witácora. Las tareas quedan guardadas en el celu y en la planilla.')) return;
     Store.logout(); setSync('off'); render(); return;
@@ -864,5 +864,7 @@ loginErr = Store.errorRedir();
 if (Store.logueado()) sync(); else setSync('off');
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
+<link rel="stylesheet" href="wawapps.css">
+<script src="wawapps.js"></script>
 </body>
 </html>
