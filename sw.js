@@ -1,7 +1,7 @@
 // Primero la red; si no hay conexión, lo guardado. Así la app abre sin internet.
 // Solo guarda los archivos de la app y las tipografías: nunca lo que viene de la planilla ni de Google.
-const CACHE = 'wiaje-v4';
-const CORE = ['./', 'index.html', 'config.js', 'store.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon.png'];
+const CACHE = 'wiaje-v5';
+const CORE = ['./', 'index.html', 'config.js', 'store.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon.png', 'icons/banner-wiaje.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f1e2e">
+<meta name="theme-color" content="#0f0624">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Wiaje">
@@ -17,8 +17,9 @@
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
   :root{
-    --bg:#0f1e2e; --bg2:#16293c; --card:#1b3147; --card2:#223b54; --line:#2c4762;
-    --tx:#f2efe9; --mute:#9db0c2; --sun:#ff8a3d; --lake:#42c09a; --danger:#ff6b6b;
+    --bg:#0f0624; --bg2:#1a0f33; --card:#2a0f5e; --card2:rgba(255,255,255,.12); --line:rgba(255,255,255,.14);
+    --tx:#f3efff; --mute:#b9a9e3; --sun:#f97316; --lake:#a3e635; --danger:#fdba74;
+    --grad:linear-gradient(155deg,#3b0f7a,#5b21b6 70%,#6d28d9);
     --safe-b: env(safe-area-inset-bottom, 0px); --safe-t: env(safe-area-inset-top, 0px);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -35,24 +36,24 @@
   .sync{font-size:12px;color:var(--mute);background:var(--card);border:1px solid var(--line);padding:6px 10px;border-radius:99px;white-space:nowrap;max-width:46vw;overflow:hidden;text-overflow:ellipsis}
   .sync.ok{color:var(--lake)}
   .sync.err{color:var(--danger)}
-  .sync.off{color:var(--sun);border-color:rgba(255,138,61,.5)}
+  .sync.off{color:var(--sun);border-color:rgba(249,115,22,.5)}
   .appsbtn{width:38px;height:38px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center}
   .appsbtn svg{width:20px;height:20px}
-  .login{background:linear-gradient(135deg,#223b54,#1b3147);border:1px solid var(--line);border-radius:18px;padding:16px;margin:4px 0 12px}
+  .login{background:var(--grad);border:1px solid var(--line);border-radius:18px;padding:16px;margin:4px 0 12px}
   .login b{display:block;margin-bottom:4px}
   .login p{color:var(--mute);font-size:14px;margin:0 0 12px;line-height:1.4}
   .login .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px;border-radius:14px;background:var(--tx);color:var(--bg);font-weight:700}
   .login .alt{display:block;margin:10px auto 0;font-size:13px;color:var(--mute);text-decoration:underline}
   .login .err{color:var(--danger);font-size:13px;margin-top:8px}
-  .app{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:16px;padding:12px;margin:8px 0;text-decoration:none;color:var(--tx)}
+  .app{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.1);border-radius:16px;padding:12px;margin:8px 0;text-decoration:none;color:var(--tx)}
   .app img{width:48px;height:48px;border-radius:13px;flex:none;background:var(--bg2)}
   .app .name{font-weight:700}
   .app .sub{font-size:13px;color:var(--mute)}
   .app .go{margin-left:auto;color:var(--mute);font-size:20px}
   .app.here{outline:1.5px solid var(--sun)}
-  .brand img{width:34px;height:34px;border-radius:9px}
-  .brand h1{font-family:"DM Serif Display",serif;font-weight:400;font-size:28px;margin:0;letter-spacing:.3px}
-  .brand h1 i{color:var(--sun)}
+  .brand{margin-left:-20px}
+  .brand img{height:62px;width:auto;display:block}
+  .brand h1{margin:0;line-height:0}
   .hero{margin:18px 0 6px;display:flex;align-items:center;gap:18px}
   .ring{position:relative;width:96px;height:96px;flex:none}
   .ring svg{transform:rotate(-90deg)}
@@ -62,7 +63,7 @@
   .hero .trip{min-width:0}
   .trip .dest{font-family:"DM Serif Display",serif;font-size:30px;line-height:1.05}
   .trip .dates{color:var(--mute);font-size:14px;margin-top:2px}
-  .trip .count{display:inline-block;margin-top:8px;background:rgba(255,138,61,.15);color:var(--sun);
+  .trip .count{display:inline-block;margin-top:8px;background:rgba(249,115,22,.15);color:var(--sun);
     padding:5px 10px;border-radius:99px;font-weight:600;font-size:14px}
 
   main{padding:6px 16px}
@@ -74,7 +75,7 @@
   .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none;margin:0 -16px;padding-left:16px;padding-right:16px}
   .chips::-webkit-scrollbar{display:none}
   .chip{flex:none;padding:8px 13px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:14px;white-space:nowrap}
-  .chip.on{background:var(--tx);color:var(--bg);border-color:var(--tx);font-weight:600}
+  .chip.on{background:var(--lake);color:#1a2e05;border-color:var(--lake);font-weight:700}
 
   /* Grupos y tareas */
   .group{margin:10px 0 4px;display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
@@ -82,7 +83,7 @@
   .group.late h3{color:var(--danger)}
   .group.today h3{color:var(--sun)}
   .group span{font-size:12px;color:var(--mute)}
-  .task{display:flex;align-items:flex-start;gap:12px;background:var(--card);border-radius:16px;padding:13px 14px;margin:8px 0;
+  .task{display:flex;align-items:flex-start;gap:12px;background:linear-gradient(155deg,#2c0d66,#3d1691);border-radius:16px;padding:13px 14px;margin:8px 0;
     border-left:4px solid var(--c,#888);transition:opacity .3s, transform .3s}
   .task.done{opacity:.5}
   .task.done .t{text-decoration:line-through}
@@ -103,7 +104,7 @@
   .toggle-done{display:block;margin:16px auto 0;color:var(--mute);font-size:14px;padding:10px}
 
   /* Listas por categoría */
-  .catcard{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:15px;margin:10px 0;width:100%;text-align:left}
+  .catcard{display:flex;align-items:center;gap:14px;background:var(--grad);position:relative;overflow:hidden;border-radius:18px;padding:15px;margin:10px 0;width:100%;text-align:left}
   .catcard .emo{font-size:26px;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,transparent);flex:none}
   .catcard .info{flex:1;min-width:0}
   .catcard .name{font-weight:700}
@@ -113,8 +114,11 @@
   .catcard .arrow{color:var(--mute);font-size:20px}
 
   /* Viaje */
-  .panel{background:var(--card);border-radius:18px;padding:16px;margin:10px 0}
-  .panel h4{margin:0 0 10px;font-size:15px}
+  .panel{background:var(--grad);border-radius:18px;padding:16px;margin:10px 0;position:relative;overflow:hidden;box-shadow:0 6px 18px rgba(76,29,149,.25)}
+  .panel::after{content:'';position:absolute;left:-50px;bottom:-50px;width:130px;height:130px;border-radius:50%;background:var(--lake);opacity:.13;pointer-events:none}
+  .panel:nth-of-type(even)::after{left:auto;right:-50px;background:var(--sun);opacity:.16}
+  .panel > *{position:relative;z-index:1}
+  .panel h4{margin:0 0 10px;font-size:15px;color:var(--lake)}
   .panel p{color:var(--mute);font-size:14px;margin:6px 0;line-height:1.4}
   label.f{display:block;font-size:13px;color:var(--mute);margin:12px 0 6px}
   .in{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;outline:none}
@@ -122,49 +126,50 @@
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .row2 > div{min-width:0}
   input[type=date].in{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;min-height:46px;color-scheme:dark}
-  .btn{display:block;width:100%;padding:14px;border-radius:14px;background:var(--sun);color:#1a0f05;font-weight:700;margin-top:14px}
+  .btn{display:block;width:100%;padding:14px;border-radius:14px;background:var(--sun);color:#fff;font-weight:700;margin-top:14px;box-shadow:0 4px 14px rgba(249,115,22,.35)}
+  .btn.ghost{box-shadow:none}
   .btn.ghost{background:var(--card2);color:var(--tx);font-weight:600}
-  .btn.danger{background:transparent;color:var(--danger);border:1px solid rgba(255,107,107,.4)}
+  .btn.danger{background:transparent;box-shadow:none;color:var(--danger);border:1px solid rgba(253,186,116,.4)}
   .days{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
   .day{width:34px;height:34px;border-radius:10px;background:var(--bg2);display:grid;place-items:center;font-size:12px;color:var(--mute)}
   .day.past{background:color-mix(in srgb,var(--lake) 30%,transparent);color:var(--tx)}
   .day.now{background:var(--sun);color:#1a0f05;font-weight:700}
 
   /* Horarios */
-  .next{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,rgba(255,138,61,.22),rgba(255,138,61,.08));border:1px solid rgba(255,138,61,.45);
+  .next{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,rgba(249,115,22,.22),rgba(249,115,22,.08));border:1px solid rgba(249,115,22,.45);
     border-radius:18px;padding:14px;margin:4px 0 12px;width:100%;text-align:left}
-  .next .ico{font-size:28px;width:48px;height:48px;border-radius:14px;background:rgba(255,138,61,.18);display:grid;place-items:center;flex:none}
+  .next .ico{font-size:28px;width:48px;height:48px;border-radius:14px;background:rgba(249,115,22,.18);display:grid;place-items:center;flex:none}
   .next .lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--sun);font-weight:700}
   .next .tt{font-weight:700;margin-top:2px;line-height:1.25}
   .next .when{font-size:13.5px;color:var(--mute);margin-top:3px}
   .next .when b{color:var(--tx)}
   .next.big{display:block;padding:18px}
   .next.big .row{display:flex;gap:14px;align-items:center}
-  .next.big .clock{font-family:"DM Serif Display",serif;font-size:40px;line-height:1;margin-top:12px}
+  .next.big .clock{font-family:"DM Serif Display",serif;font-size:40px;line-height:1;margin-top:12px;color:var(--lake)}
   .next.big .cd{display:inline-block;margin-top:8px;background:var(--sun);color:#1a0f05;font-weight:700;font-size:13px;padding:5px 10px;border-radius:99px}
-  .hcard{display:flex;gap:12px;background:var(--card);border-radius:16px;padding:13px 14px;margin:8px 0;align-items:flex-start}
+  .hcard{display:flex;gap:12px;background:linear-gradient(155deg,#2c0d66,#3d1691);border-radius:16px;padding:13px 14px;margin:8px 0;align-items:flex-start}
   .hcard.past{opacity:.45}
   .hcard .hr{font-family:"DM Serif Display",serif;font-size:24px;line-height:1;min-width:62px;color:var(--sun);padding-top:2px}
   .hcard .hr small{display:block;font-family:Figtree,sans-serif;font-size:11px;color:var(--mute);margin-top:4px}
   .hcard .body{flex:1;min-width:0}
   .hcard .cal{flex:none;width:38px;height:38px;border-radius:12px;background:var(--card2);display:grid;place-items:center;font-size:18px;text-decoration:none}
-  .hchip{display:inline-flex;gap:4px;align-items:center;background:rgba(255,138,61,.14);color:var(--sun);border-radius:99px;padding:2px 8px;font-size:12px;font-weight:600}
+  .hchip{display:inline-flex;gap:4px;align-items:center;background:rgba(249,115,22,.14);color:var(--sun);border-radius:99px;padding:2px 8px;font-size:12px;font-weight:600}
   .hlist{margin:6px 0 4px}
-  .hlist .hcard{background:var(--card);margin:6px 0}
+  .hlist .hcard{margin:6px 0}
   .linkbtn{display:block;margin:14px auto 0;color:var(--mute);font-size:14px;padding:8px;text-decoration:underline}
 
   /* Barra de abajo */
-  nav{position:fixed;left:12px;right:12px;bottom:calc(12px + var(--safe-b));background:rgba(27,49,71,.92);backdrop-filter:blur(14px);
+  nav{position:fixed;left:12px;right:12px;bottom:calc(12px + var(--safe-b));background:rgba(26,15,51,.94);backdrop-filter:blur(14px);
     -webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;display:flex;align-items:center;justify-content:space-around;height:66px;z-index:10}
   nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--mute);padding:6px 14px}
-  nav button.on{color:var(--tx)}
+  nav button.on{color:var(--lake)}
   nav button svg{width:23px;height:23px}
-  nav .add{width:54px;height:54px;border-radius:18px;background:var(--sun);color:#1a0f05;padding:0;justify-content:center;margin-top:-26px;
-    box-shadow:0 8px 24px rgba(255,138,61,.35)}
+  nav .add{width:54px;height:54px;border-radius:18px;background:var(--lake);color:#1a2e05;padding:0;justify-content:center;margin-top:-26px;
+    box-shadow:0 8px 24px rgba(163,230,53,.35)}
   nav .add svg{width:28px;height:28px}
 
   /* Hoja inferior */
-  .scrim{position:fixed;inset:0;background:rgba(5,10,16,.6);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+  .scrim{position:fixed;inset:0;background:rgba(8,3,20,.65);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
   .scrim.on{opacity:1;pointer-events:auto}
   .sheet{position:fixed;left:0;right:0;bottom:0;background:var(--bg2);border-radius:26px 26px 0 0;padding:10px 18px calc(18px + var(--safe-b));
     transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:21;max-height:92vh;overflow:auto}
@@ -182,7 +187,7 @@
     padding:12px 16px;border-radius:14px;font-weight:600;font-size:14px;display:flex;gap:14px;align-items:center;opacity:0;pointer-events:none;
     transition:all .25s;z-index:30;max-width:calc(100% - 32px)}
   .toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-  .toast button{color:var(--sun);font-weight:700;filter:brightness(.8);white-space:nowrap}
+  .toast button{color:#c2410c;font-weight:700;white-space:nowrap}
   .toast span{white-space:nowrap}
 </style>
 </head>
@@ -190,7 +195,7 @@
 
 <header>
   <div class="top">
-    <div class="brand"><img src="icons/icon-192.png" alt=""><h1><i>W</i>iaje</h1></div>
+    <div class="brand"><h1><img src="icons/banner-wiaje.png" alt="Wiaje"></h1></div>
     <div class="top-r">
       <button class="sync" id="sync"></button>
       <button class="appsbtn" id="appsBtn" aria-label="Tus apps">
@@ -201,8 +206,8 @@
   <div class="hero">
     <div class="ring">
       <svg width="96" height="96" viewBox="0 0 96 96">
-        <circle cx="48" cy="48" r="40" fill="none" stroke="#2c4762" stroke-width="9"/>
-        <circle id="ringArc" cx="48" cy="48" r="40" fill="none" stroke="#42c09a" stroke-width="9" stroke-linecap="round"
+        <circle cx="48" cy="48" r="40" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="9"/>
+        <circle id="ringArc" cx="48" cy="48" r="40" fill="none" stroke="#a3e635" stroke-width="9" stroke-linecap="round"
           stroke-dasharray="251.3" stroke-dashoffset="251.3" style="transition:stroke-dashoffset .6s ease"/>
       </svg>
       <div class="num"><div><b id="ringNum">0</b><small id="ringSub">de 0</small></div></div>
@@ -520,7 +525,7 @@ function taskHTML(t, showCat = true){
   const c = cat(t.c), late = !t.done && t.d && diff(today(), t.d) < 0;
   return `<div class="task ${t.done?'done':''}" style="--c:${c.c}" data-id="${t.id}">
     <button class="check" data-check="${t.id}" aria-label="Marcar">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0f1e2e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a0f33" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>
     </button>
     <div class="body" data-edit="${t.id}">
       <div class="t">${esc(t.t)}</div>
