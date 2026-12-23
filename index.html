@@ -147,6 +147,64 @@
   .next.big .row{display:flex;gap:14px;align-items:center}
   .next.big .clock{font-family:"DM Serif Display",serif;font-size:40px;line-height:1;margin-top:12px;color:var(--lake)}
   .next.big .cd{display:inline-block;margin-top:8px;background:var(--sun);color:#1a0f05;font-weight:700;font-size:13px;padding:5px 10px;border-radius:99px}
+  /* Listas (en Pendientes) */
+  .lists{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 10px}
+  .lists::-webkit-scrollbar{display:none}
+  .lcard{flex:none;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"e n" "e p" "b b";gap:1px 8px;align-items:center;
+    min-width:132px;max-width:170px;text-align:left;background:var(--grad);border:1.5px solid transparent;border-radius:16px;padding:10px 12px}
+  .lcard.on{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent)}
+  .lcard .le{grid-area:e;font-size:22px}
+  .lcard .ln{grid-area:n;font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lcard .lp{grid-area:p;font-size:12px;color:var(--mute)}
+  .lcard .bar{grid-area:b;display:block;margin-top:7px}
+  .trip .dest.long{font-size:24px;line-height:1.1}
+  .seg{display:flex;background:rgba(255,255,255,.08);border-radius:12px;padding:3px;margin:2px 0 6px}
+  .seg button{flex:1;padding:8px;border-radius:9px;font-size:14px;color:var(--mute);font-weight:600}
+  .seg button.on{background:var(--lake);color:#1a2e05}
+
+  /* Itinerario: página por día */
+  .dchip{position:relative}
+  .dchip.sel{background:var(--lake);border-color:var(--lake);color:#1a2e05}
+  .dchip.sel b{color:#1a2e05}
+  .dchip i{position:absolute;bottom:4px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--sun)}
+  .dpage{background:var(--grad);border-radius:20px;padding:14px 12px 14px;box-shadow:0 6px 18px rgba(76,29,149,.25)}
+  .dpage.in-r{animation:inR .25s ease}.dpage.in-l{animation:inL .25s ease}
+  @keyframes inR{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+  @keyframes inL{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+  .dhead{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .dnav{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.12);font-size:24px;line-height:1;flex:none}
+  .dnav:disabled{opacity:.25}
+  .dtitle{flex:1;text-align:center}
+  .dtitle .dw{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--lake);font-weight:700}
+  .dtitle .dd{font-family:"DM Serif Display",serif;font-size:26px;line-height:1.15;margin:1px 0 5px}
+  .dpage .tl::before{background:rgba(163,230,53,.45)}
+  .dpage .ti .dot{background:#2a0d5e}
+
+  /* Viaje: calendario */
+  .cal{background:var(--grad);border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 6px 18px rgba(76,29,149,.25)}
+  .cal-m{font-family:"DM Serif Display",serif;font-size:22px;text-transform:capitalize;margin:0 2px 8px}
+  .cal-w,.cal-g{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+  .cal-w span{font-size:11px;font-weight:700;color:var(--mute);padding-bottom:6px}
+  .cd{position:relative;height:42px;display:grid;place-items:center;font-size:15px;font-weight:600;color:var(--tx);margin:2px 0}
+  .cd > span{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;position:relative;z-index:1}
+  .cd.past{color:rgba(243,239,255,.4)}
+  .cd.trip::before{content:'';position:absolute;inset:4px 0;background:rgba(163,230,53,.22)}
+  .cd.trip.first::before{left:50%;border-radius:0}.cd.trip.last::before{right:50%}
+  .cd.trip.first > span,.cd.trip.last > span{background:var(--lake);color:#1a2e05}
+  .cd.today > span{box-shadow:0 0 0 2px var(--sun)}
+  .cd em{position:absolute;bottom:1px;left:0;right:0;display:flex;justify-content:center;gap:3px}
+  .cd em i{width:5px;height:5px;border-radius:50%}
+  .cd em i.h,.lg.h{background:var(--sun)}
+  .cd em i.t,.lg.t{background:#fff}
+  .legend{display:flex;justify-content:center;gap:14px;font-size:12px;color:var(--mute);flex-wrap:wrap}
+  .legend span{display:flex;align-items:center;gap:5px}
+  .lg{display:inline-block;width:9px;height:9px;border-radius:50%}
+  .lg.trip{background:rgba(163,230,53,.55);border-radius:3px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .stats > div{background:rgba(255,255,255,.1);border-radius:14px;padding:10px 12px}
+  .stats b{display:block;font-size:22px}
+  .stats span{font-size:12.5px;color:var(--mute)}
+
   /* Itinerario por día */
   .days-nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 6px;padding:4px 16px 10px}
   .days-nav::-webkit-scrollbar{display:none}
@@ -260,16 +318,8 @@
   <section class="view on" id="v-hoy">
     <div id="loginBox"></div>
     <div id="nextBox"></div>
-    <div class="chips" id="chipsHoy"></div>
+    <div id="chipsHoy"></div>
     <div id="listHoy"></div>
-  </section>
-  <section class="view" id="v-listas">
-    <div id="cats"></div>
-  </section>
-  <section class="view" id="v-cat">
-    <button class="chip" id="backCat" style="margin:4px 0 8px">‹ Listas</button>
-    <div id="catHead"></div>
-    <div id="listCat"></div>
   </section>
   <section class="view" id="v-hor">
     <div id="horas"></div>
@@ -277,19 +327,22 @@
   <section class="view" id="v-viaje">
     <div id="viaje"></div>
   </section>
+  <section class="view" id="v-config">
+    <div id="config"></div>
+  </section>
 </main>
 
 <nav class="wa-tabbar wa-tabs">
   <button data-go="hoy" class="wa-tab on">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Pendientes</button>
-  <button data-go="listas" class="wa-tab">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Listas</button>
-  <button class="add wa-fab" id="addBtn" aria-label="Agregar">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
   <button data-go="hor" class="wa-tab">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Itinerario</button>
+  <button class="add wa-fab" id="addBtn" aria-label="Agregar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
   <button data-go="viaje" class="wa-tab">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6-11 4 7 2-3 6 7z"/><circle cx="17" cy="6" r="2.5"/></svg>Viaje</button>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>Viaje</button>
+  <button data-go="config" class="wa-tab">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button>
 </nav>
 
 <div class="scrim" id="scrim"></div>
@@ -356,7 +409,7 @@ const freshH = (u = 0) => SEED_H.map(([id,tipo,t,d,h,l,n,task,ll]) => ({id, tipo
 const uid = () => 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 // u = cuándo se cambió por última vez (ms). Las tareas de arranque tienen los mismos ID que la planilla.
 function fresh(u = 0){
-  return {trip:{dest:'Bariloche', start:'2026-12-26', end:'2027-01-08'}, tripU: u,
+  return {trip:{name:'', dest:'Bariloche', start:'2026-12-26', end:'2027-01-08'}, tripU: u,
           tasks: SEED.map(([id,c,t,d,n]) => ({id, c, t, d, n, done:false, doneAt:null, u})),
           hor: freshH(u), gone:{}, lastSync:0};
 }
@@ -371,7 +424,7 @@ const catByName = n => (CATS.find(c => c.name.toLowerCase() === String(n).trim()
 let syncState = 'off', syncMsg = '', loginErr = '';
 let syncing = false, again = false, syncTimer;
 
-function setSync(st, msg = ''){ syncState = st; syncMsg = msg; renderSync(); }
+function setSync(st, msg = ''){ syncState = st; syncMsg = msg; renderSync(); if (view === 'config' && !document.activeElement.matches('input')) renderConfig(); }
 function renderSync(){
   const el = $('sync');
   const txt = { ok:'☁️ Guardado', saving:'⟳ Guardando…', offline:'📴 Sin conexión', err:'⚠️ No se guardó', off:'Entrar' }[syncState];
@@ -412,7 +465,7 @@ function merge(remote){
   let push = t.push || h.push;
   let trip = S.trip, tripU = S.tripU;
   if (S.tripU > remote.trip.u || !remote.trip.dest) push = true;
-  else { trip = {dest:remote.trip.dest, start:remote.trip.start || S.trip.start, end:remote.trip.end || S.trip.end}; tripU = remote.trip.u; }
+  else { trip = {name:remote.trip.name || '', dest:remote.trip.dest, start:remote.trip.start || S.trip.start, end:remote.trip.end || S.trip.end}; tripU = remote.trip.u; }
   return {tasks:t.list, hor:h.list, trip, tripU, push};
 }
 
@@ -528,7 +581,7 @@ function hcardHTML(h, showTask = true){
 function nextHTML(big = false){
   const h = upcoming()[0];
   if (!h) return '';
-  if (!big) return `<button class="next" data-go="hor">
+  if (!big) return `<button class="next" data-hday="${h.d}">
       <div class="ico">${tipo(h.tipo).emo}</div>
       <div style="min-width:0"><div class="lbl">🔔 Próximo horario</div><div class="tt">${esc(h.t)}</div>
       <div class="when"><b>${esc(whenTxt(h))}</b> · ${until(hTime(h))}${h.l ? ' · ' + esc(h.l) : ''}</div></div></button>`;
@@ -543,12 +596,17 @@ function nextHTML(big = false){
 }
 
 /* Estado de la interfaz */
-let view = 'hoy', filter = 'todas', openCat = null;
+let view = 'hoy', filter = 'todas', groupMode = 'dia', itDay = null;
+const DIAS_C = ['dom','lun','mar','mié','jue','vie','sáb'];
+const MESES_L = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const tripName = () => S.trip.name || S.trip.dest;
+const dLabel = d => { const x = parse(d); return `${DIAS_C[x.getDay()]} ${x.getDate()} ${MESES[x.getMonth()]}`; };
 
 function renderHeader(){
   const tr = S.trip, total = S.tasks.length, done = S.tasks.filter(t => t.done).length;
-  $('dest').textContent = tr.dest;
-  $('dates').textContent = `${short(tr.start)} → ${short(tr.end)}`;
+  $('dest').textContent = tripName();
+  $('dest').classList.toggle('long', tripName().length > 13);
+  $('dates').textContent = `${dLabel(tr.start)} → ${dLabel(tr.end)}`;
   const t = today(), k = diff(t, tr.start), len = diff(tr.start, tr.end) + 1;
   let msg;
   if (k > 1) msg = `Faltan ${k} días`;
@@ -574,91 +632,183 @@ function taskHTML(t, showCat = true){
       <div class="meta">
         ${showCat ? `<span class="cat">${c.emo} ${esc(c.name)}</span>` : ''}
         ${t.d ? `<span class="${late?'late':''}">${late ? 'Era para el ' : ''}${short(t.d)}</span>` : ''}
-        ${S.hor.filter(h => h.task === t.id).sort(horOrden).map(h => `<span class="hchip">${tipo(h.tipo).emo} ${h.h ? esc(h.h) : short(h.d)}</span>`).join('')}
+        ${S.hor.filter(h => h.task === t.id).sort(horOrden).map(h => `<span class="hchip" data-hday="${h.d}">${tipo(h.tipo).emo} ${h.h ? esc(h.h) : short(h.d)}</span>`).join('')}
       </div>
     </div>
   </div>`;
 }
 
+/* ===== Pendientes (con las listas) ===== */
+function listsHTML(){
+  const all = S.tasks, pend = all.filter(t => !t.done).length;
+  const card = (id, emo, name, c, d, n) => {
+    const pct = n ? Math.round(100*d/n) : 0;
+    return `<button class="lcard ${filter===id?'on':''}" style="--c:${c}" data-filter="${id}">
+      <span class="le">${emo}</span><span class="ln">${esc(name)}</span>
+      <span class="lp">${n && d === n ? '✓ lista' : `${n - d} pend.`}</span>
+      <span class="bar"><i style="width:${pct}%"></i></span></button>`;
+  };
+  return `<div class="lists">${card('todas', '✨', 'Todas', '#a3e635', all.length - pend, all.length)}`
+    + CATS.map(c => { const l = all.filter(t => t.c === c.id); return l.length || filter === c.id ? card(c.id, c.emo, c.name, c.c, l.filter(t => t.done).length, l.length) : ''; }).join('')
+    + `</div>`;
+}
 function renderHoy(){
   $('nextBox').innerHTML = nextHTML();
-  const chips = [{id:'todas', name:'Todas', emo:''}, ...CATS];
-  $('chipsHoy').innerHTML = chips.map(c => {
-    const n = S.tasks.filter(t => !t.done && (c.id==='todas' || t.c===c.id)).length;
-    if (c.id !== 'todas' && !n && filter !== c.id) return '';
-    return `<button class="chip ${filter===c.id?'on':''}" data-filter="${c.id}">${c.emo} ${esc(c.name)} · ${n}</button>`;
-  }).join('');
+  $('chipsHoy').innerHTML = listsHTML()
+    + `<div class="seg"><button class="${groupMode==='dia'?'on':''}" data-group="dia">Por día</button><button class="${groupMode==='lista'?'on':''}" data-group="lista">Por lista</button></div>`;
   const pend = S.tasks.filter(t => !t.done && (filter==='todas' || t.c===filter))
     .sort((a,b) => (a.d||'9999').localeCompare(b.d||'9999'));
+  const nd = S.tasks.filter(t => t.done && (filter==='todas' || t.c===filter)).length;
+  const verHechas = nd ? `<button class="linkbtn" data-go="todas">Ver las ${nd} hechas</button>` : '';
+  const addIn = filter !== 'todas' ? `<button class="btn ghost" data-addin="${filter}">+ Agregar a ${esc(cat(filter).name)}</button>` : '';
   if (!pend.length){
-    $('listHoy').innerHTML = `<div class="empty"><div class="big">🎉</div><p><b>¡No te queda nada pendiente${filter!=='todas' ? ' acá' : ''}!</b><br>A disfrutar del viaje.</p></div>`
-      + (S.tasks.some(t => t.done) ? `<button class="linkbtn" data-go="todas">Ver las hechas</button>` : '');
+    $('listHoy').innerHTML = `<div class="empty"><div class="big">🎉</div><p><b>¡No te queda nada pendiente${filter!=='todas' ? ' acá' : ''}!</b><br>A disfrutar del viaje.</p></div>` + addIn + verHechas;
     return;
   }
   const groups = [];
-  for (const t of pend){
-    const g = t.d ? dayLabel(t.d) : 'Sin fecha';
-    let last = groups[groups.length-1];
-    if (!last || last.g !== g) groups.push(last = {g, items:[]});
-    last.items.push(t);
+  if (groupMode === 'lista' && filter === 'todas'){
+    for (const c of CATS){
+      const items = pend.filter(t => t.c === c.id);
+      if (items.length) groups.push({g: `${c.emo} ${c.name}`, items, cls:'', showCat:false, color:c.c});
+    }
+  } else {
+    for (const t of pend){
+      const g = t.d ? dayLabel(t.d) : 'Sin fecha';
+      let last = groups[groups.length-1];
+      if (!last || last.g !== g) groups.push(last = {g, items:[], cls: g==='Atrasadas' ? 'late' : g==='Hoy' ? 'today' : '', showCat: filter==='todas'});
+      last.items.push(t);
+    }
   }
-  const nd = S.tasks.filter(t => t.done).length;
   $('listHoy').innerHTML = groups.map(g => `
-    <div class="group ${g.g==='Atrasadas'?'late':''} ${g.g==='Hoy'?'today':''}"><h3>${esc(g.g)}</h3><span>${g.items.length}</span></div>
-    ${g.items.map(t => taskHTML(t, filter==='todas')).join('')}`).join('')
-    + (nd ? `<button class="linkbtn" data-go="todas">Ver las ${nd} hechas</button>` : '');
+    <div class="group ${g.cls}"><h3 ${g.color ? `style="color:${g.color}"` : ''}>${esc(g.g)}</h3><span>${g.items.length}</span></div>
+    ${g.items.map(t => taskHTML(t, g.showCat)).join('')}`).join('') + addIn + verHechas;
 }
 
 function renderTodas(){
   $('nextBox').innerHTML = '';
-  const done = S.tasks.filter(t => t.done).sort((a,b) => (b.doneAt||0) - (a.doneAt||0));
+  const done = S.tasks.filter(t => t.done && (filter==='todas' || t.c===filter)).sort((a,b) => (b.doneAt||0) - (a.doneAt||0));
   $('listHoy').innerHTML = done.length
-    ? `<div class="group"><h3>Ya hechas</h3><span>${done.length}</span></div>` + done.map(t => taskHTML(t)).join('')
+    ? `<div class="group"><h3>Ya hechas${filter!=='todas' ? ' · ' + esc(cat(filter).name) : ''}</h3><span>${done.length}</span></div>` + done.map(t => taskHTML(t)).join('')
     : `<div class="empty"><div class="big">🧭</div><p>Todavía no tachaste nada.<br>Tocá el círculo de una tarea cuando la termines.</p></div>`;
-  $('chipsHoy').innerHTML = `<button class="chip" data-go="hoy">‹ Pendientes</button>`;
+  $('chipsHoy').innerHTML = `<div class="chips"><button class="chip" data-go="hoy">‹ Pendientes</button></div>`;
 }
 
-function renderListas(){
-  $('cats').innerHTML = CATS.map(c => {
-    const all = S.tasks.filter(t => t.c === c.id), d = all.filter(t => t.done).length;
-    const pct = all.length ? Math.round(100*d/all.length) : 0;
-    return `<button class="catcard" style="--c:${c.c}" data-cat="${c.id}">
-      <div class="emo">${c.emo}</div>
-      <div class="info"><div class="name">${esc(c.name)}</div>
-        <div class="sub">${all.length ? (d===all.length ? '¡Completa! ✓' : `${d} de ${all.length} hechas`) : 'Vacía'}</div>
-        <div class="bar"><i style="width:${pct}%"></i></div></div>
-      <div class="arrow">›</div></button>`;
-  }).join('');
+/* ===== Itinerario: una página por día ===== */
+function itDays(){
+  const tr = S.trip, days = new Set();
+  for (let i = 0, n = diff(tr.start, tr.end); i <= n && i < 60; i++) days.add(addDays(tr.start, i));
+  S.hor.forEach(h => { if (h.d){ days.add(h.d); if (llegaDiaSig(h)) days.add(addDays(h.d, 1)); } });
+  if (itDay) days.add(itDay);
+  return [...days].sort();
 }
-
-function renderCat(){
-  const c = cat(openCat), all = S.tasks.filter(t => t.c === c.id);
-  const pend = all.filter(t => !t.done).sort((a,b) => (a.d||'9999').localeCompare(b.d||'9999'));
-  const done = all.filter(t => t.done);
-  $('catHead').innerHTML = `<div class="group" style="margin-top:0"><h3 style="color:${c.c};font-size:15px;text-transform:none;letter-spacing:0">${c.emo} ${esc(c.name)}</h3><span>${done.length}/${all.length}</span></div>`;
-  $('listCat').innerHTML = (pend.map(t => taskHTML(t, false)).join('') || `<div class="empty"><div class="big">✨</div><p>Lista completa.</p></div>`)
-    + (done.length ? `<div class="group"><h3>Hechas</h3><span>${done.length}</span></div>` + done.map(t => taskHTML(t,false)).join('') : '')
-    + `<button class="btn ghost" data-addin="${c.id}">+ Agregar a ${esc(c.name)}</button>`;
+function defaultDay(list){
+  const t0 = today();
+  if (list.includes(t0)) return t0;
+  return list.find(d => d > t0) || list[list.length - 1];
 }
+function dayBadge(d){
+  const tr = S.trip;
+  if (d === today()) return '<span class="badge today">Hoy</span>';
+  if (d >= tr.start && d <= tr.end) return `<span class="badge trip">🏔️ Día ${diff(tr.start, d) + 1} de ${diff(tr.start, tr.end) + 1}</span>`;
+  return `<span class="badge">${d < tr.start ? 'Antes del viaje' : 'Después del viaje'}</span>`;
+}
+function renderHor(){
+  const list = itDays();
+  if (!itDay || !list.includes(itDay)) itDay = defaultDay(list);
+  const d = itDay, i = list.indexOf(d), x = parse(d), t0 = today();
+  const its = [];
+  S.hor.filter(h => h.d === d).forEach(h => its.push({k: h.h || '', h}));
+  S.hor.filter(h => h.d && llegaDiaSig(h) && addDays(h.d, 1) === d).forEach(h => its.push({k: h.ll, h, arr: true}));
+  its.sort((a, b) => (a.k || '').localeCompare(b.k || ''));
 
-function renderViaje(){
-  const tr = S.trip, t = today(), len = diff(tr.start, tr.end) + 1;
-  let days = '';
-  if (len > 0 && len <= 40){
-    for (let i = 0; i < len; i++){
-      const d = addDays(tr.start, i), k = diff(t, d);
-      days += `<div class="day ${k<0?'past':''} ${k===0?'now':''}">${parse(d).getDate()}</div>`;
+  const tiHTML = it => {
+    const h = it.h;
+    if (it.arr){
+      const [a,b] = h.ll.split(':').map(Number), at = parse(d); at.setHours(a, b);
+      return `<div class="ti arr ${at.getTime() < Date.now() - 15*60e3 ? 'past' : ''}" data-hor="${h.id}">
+        <div class="tm">${esc(h.ll)}</div><div class="dot">🛬</div>
+        <div class="ct"><div class="t">Llegada · ${esc(h.t)}</div>
+        <div class="n">Salió el ${DIAS[parse(h.d).getDay()]} ${parse(h.d).getDate()} a las ${esc(h.h)}</div></div></div>`;
     }
+    const past = hTime(h) < Date.now() - 15*60e3, tk = h.task && S.tasks.find(t => t.id === h.task);
+    return `<div class="ti ${past?'past':''}" data-hor="${h.id}">
+      <div class="tm">${h.h ? esc(h.h) : 'Todo el día'}${h.ll ? `<small>→ ${esc(h.ll)}${llegaDiaSig(h) ? '<sup>+1</sup>' : ''}</small>` : ''}</div>
+      <div class="dot">${tipo(h.tipo).emo}</div>
+      <div class="ct"><div class="t">${esc(h.t)}</div>
+        ${h.l ? `<div class="n">📍 ${esc(h.l)}</div>` : ''}
+        ${h.n ? `<div class="n">${esc(h.n)}</div>` : ''}
+        <div class="row">${past ? '' : `<span class="n" style="margin:0">${until(hTime(h))}</span><a class="cal2" href="${calUrl(h)}" target="_blank" rel="noopener" data-cal="1">📅 Al calendario</a>`}${tk ? `<span class="n" style="margin:0">· tarea «${esc(tk.t)}»</span>` : ''}</div>
+      </div></div>`;
+  };
+
+  $('horas').innerHTML =
+    `<div class="days-nav" id="daysNav">${list.map(k => { const y = parse(k); const trip = k >= S.trip.start && k <= S.trip.end;
+        const has = S.hor.some(h => h.d === k || (llegaDiaSig(h) && addDays(h.d,1) === k));
+        return `<button class="dchip ${trip?'trip':''} ${k===t0?'today':''} ${k===d?'sel':''}" data-day="${k}">${DIAS_C[y.getDay()]}<b>${y.getDate()}</b>${MESES[y.getMonth()]}${has ? '<i></i>' : ''}</button>`; }).join('')}</div>
+    <div class="dpage" id="dpage">
+      <div class="dhead">
+        <button class="dnav" data-day="${list[i-1] || ''}" ${i > 0 ? '' : 'disabled'} aria-label="Día anterior">‹</button>
+        <div class="dtitle"><div class="dw">${DIAS[x.getDay()]}</div><div class="dd">${x.getDate()} de ${MESES_L[x.getMonth()]}</div>${dayBadge(d)}</div>
+        <button class="dnav" data-day="${list[i+1] || ''}" ${i < list.length - 1 ? '' : 'disabled'} aria-label="Día siguiente">›</button>
+      </div>
+      ${its.length ? `<div class="tl">${its.map(tiHTML).join('')}</div>`
+        : `<div class="empty" style="padding:28px 20px 10px"><div class="big">${d >= S.trip.start && d <= S.trip.end ? '🏔️' : '🗓️'}</div><p><b>Día libre</b><br>No hay horarios cargados para este día.</p></div>`}
+      <button class="btn ghost" data-addplan="${d}">+ Agregar horario este día</button>
+    </div>
+    <p style="color:var(--mute);font-size:12.5px;text-align:center;margin:14px 10px 0;line-height:1.4">Deslizá para cambiar de día. Las tareas aparecen acá cuando les cargás un horario.</p>`;
+  const sel = document.querySelector('.dchip.sel');
+  if (sel) sel.scrollIntoView({inline:'center', block:'nearest'});
+}
+function goDay(d){ if (!d) return; itDay = d; view = 'hor'; window.scrollTo({top:0}); render(); }
+
+/* ===== Viaje: calendario ===== */
+function monthHTML(y, m){
+  const tr = S.trip, t0 = today(), first = new Date(y, m, 1), daysIn = new Date(y, m + 1, 0).getDate();
+  const offset = (first.getDay() + 6) % 7;           // la semana empieza el lunes
+  let cells = '';
+  for (let k = 0; k < offset; k++) cells += '<span></span>';
+  for (let n = 1; n <= daysIn; n++){
+    const d = `${y}-${pad(m+1)}-${pad(n)}`, inTrip = d >= tr.start && d <= tr.end;
+    const has = S.hor.some(h => h.d === d), nt = S.tasks.filter(t => t.d === d && !t.done).length;
+    const cls = [inTrip ? 'trip' : '', d === tr.start ? 'first' : '', d === tr.end ? 'last' : '', d === t0 ? 'today' : '', d < t0 ? 'past' : ''].join(' ');
+    cells += `<button class="cd ${cls}" data-day="${d}"><span>${n}</span>${has || nt ? `<em>${has ? '<i class="h"></i>' : ''}${nt ? '<i class="t"></i>' : ''}</em>` : ''}</button>`;
   }
+  return `<div class="cal"><div class="cal-m">${MESES_L[m]} ${y}</div>
+    <div class="cal-w">${['L','M','M','J','V','S','D'].map(w => `<span>${w}</span>`).join('')}</div>
+    <div class="cal-g">${cells}</div></div>`;
+}
+function renderViaje(){
+  const tr = S.trip, len = diff(tr.start, tr.end) + 1;
   const total = S.tasks.length, done = S.tasks.filter(x => x.done).length;
+  // meses: desde el primer día con algo cargado hasta el último
+  const dates = [tr.start, tr.end, ...S.hor.map(h => h.d), ...S.tasks.filter(t => !t.done).map(t => t.d)].filter(Boolean).sort();
+  let a = parse(dates[0] < today() ? (tr.start < today() ? tr.start : today()) : dates[0]), b = parse(dates[dates.length - 1]);
+  let months = '';
+  for (let y = a.getFullYear(), m = a.getMonth(), n = 0; (y < b.getFullYear() || (y === b.getFullYear() && m <= b.getMonth())) && n < 6; n++){
+    months += monthHTML(y, m); m++; if (m > 11){ m = 0; y++; }
+  }
+  const nh = S.hor.length;
   $('viaje').innerHTML = `
     <div class="panel">
-      <h4>🗓️ Los días del viaje</h4>
-      <p>${len} días en ${esc(tr.dest)}. Llevás ${done} de ${total} tareas hechas.</p>
-      <div class="days">${days}</div>
+      <h4>🧳 ${esc(tripName())}</h4>
+      <p style="color:var(--tx);font-size:15px;margin:0">${tr.name && tr.name !== tr.dest ? esc(tr.dest) + ' · ' : ''}${DIAS[parse(tr.start).getDay()]} ${short(tr.start)} → ${DIAS[parse(tr.end).getDay()]} ${short(tr.end)} · <b>${len} días</b></p>
+      <div class="stats">
+        <div><b>${done}/${total}</b><span>tareas hechas</span><div class="bar"><i style="width:${total ? Math.round(100*done/total) : 0}%;--c:var(--lake)"></i></div></div>
+        <div><b>${nh}</b><span>horarios cargados</span></div>
+      </div>
     </div>
+    ${months}
+    <div class="legend"><span><i class="lg trip"></i>Días del viaje</span><span><i class="lg h"></i>Horarios</span><span><i class="lg t"></i>Tareas</span></div>
+    <p style="color:var(--mute);font-size:12.5px;text-align:center;margin:8px 10px 0">Tocá un día para ver su itinerario.</p>`;
+}
+
+/* ===== Configuración ===== */
+function renderConfig(){
+  const tr = S.trip;
+  $('config').innerHTML = `
     <div class="panel">
       <h4>✏️ Datos del viaje</h4>
+      <label class="f">Nombre del viaje</label><input class="in" id="fName" value="${esc(tr.name || '')}" placeholder="Ej: Verano en Bariloche">
       <label class="f">Destino</label><input class="in" id="fDest" value="${esc(tr.dest)}">
       <div class="row2">
         <div><label class="f">Ida</label><input class="in" type="date" id="fStart" value="${tr.start}"></div>
@@ -667,12 +817,7 @@ function renderViaje(){
       <button class="btn" id="saveTrip">Guardar</button>
     </div>
     <div class="panel">
-      <h4>🧭 Tus apps</h4>
-      <p>${Store.logueado() ? 'Tu sesión de Google está abierta: entrás directo a las tres.' : 'Entrá con Google y quedás adentro de las tres apps.'}</p>
-      ${appsHTML()}
-    </div>
-    <div class="panel">
-      <h4>☁️ Planilla</h4>
+      <h4>☁️ Planilla y cuenta</h4>
       ${Store.logueado()
         ? `<p>${syncState === 'ok' ? 'Todo guardado en tu planilla <i>Wiaje</i>.' : syncState === 'saving' ? 'Guardando…' : esc(syncMsg || 'Sin conexión: se guarda en el celu y se sube cuando vuelva internet.')}
              Si cambiás algo en la planilla, se ve acá al abrir la app.</p>
@@ -681,84 +826,22 @@ function renderViaje(){
         : `<p>Todavía no entraste. Las tareas están guardadas solo en este celu.</p><button class="btn" id="loginBtn2">Entrar con Google</button>`}
     </div>
     <div class="panel">
-      <h4>🔁 Empezar de nuevo</h4>
-      <p>Vuelve a la lista original de ${SEED.length} tareas, todas sin hacer${Store.logueado() ? ', también en la planilla' : ''}.</p>
-      <button class="btn danger" id="reset">Restablecer la lista</button>
+      <h4>🧭 Empezar un viaje nuevo</h4>
+      <p>Borra todas las tareas (${S.tasks.length}) y horarios (${S.hor.length})${Store.logueado() ? ', también de la planilla' : ''}, para armar otro viaje desde cero. Antes cambiá el nombre, el destino y las fechas acá arriba.</p>
+      <button class="btn danger" id="newTrip">Vaciar tareas y horarios</button>
     </div>`;
-}
-
-let showPastDays = false;
-function renderHor(){
-  const t0 = today(), tr = S.trip;
-  // Días: los del viaje, más cualquier otro día con horarios o tareas
-  const days = new Set();
-  for (let i = 0, n = diff(tr.start, tr.end); i <= n && i < 60; i++) days.add(addDays(tr.start, i));
-  S.hor.forEach(h => { if (h.d){ days.add(h.d); if (llegaDiaSig(h)) days.add(addDays(h.d, 1)); } });
-  S.tasks.forEach(t => { if (t.d) days.add(t.d); });
-  const list = [...days].sort();
-  const pastDays = list.filter(d => d < t0), shown = showPastDays ? list : list.filter(d => d >= t0);
-
-  const label = d => { const x = parse(d); return `${DIAS[x.getDay()]} ${x.getDate()} ${MESES[x.getMonth()]}`; };
-  const badge = d => {
-    if (d === t0) return '<span class="badge today">Hoy</span>';
-    if (d >= tr.start && d <= tr.end) return `<span class="badge trip">🏔️ Día ${diff(tr.start, d) + 1} de ${diff(tr.start, tr.end) + 1}</span>`;
-    return `<span class="badge">${d < tr.start ? 'Antes del viaje' : 'Después del viaje'}</span>`;
-  };
-
-  function itemsOf(d){
-    const out = [];
-    S.hor.filter(h => h.d === d).forEach(h => out.push({k: h.h || '', h}));
-    S.hor.filter(h => h.d && llegaDiaSig(h) && addDays(h.d, 1) === d).forEach(h => out.push({k: h.ll, h, arr: true}));
-    return out.sort((a, b) => (a.k || '').localeCompare(b.k || ''));
-  }
-  function tiHTML(it){
-    const h = it.h, past = (it.arr ? (() => { const [a,b] = h.ll.split(':').map(Number); const x = parse(addDays(h.d,1)); x.setHours(a,b); return x.getTime(); })() : hTime(h)) < Date.now() - 15*60e3;
-    if (it.arr) return `<div class="ti arr ${past?'past':''}" data-hor="${h.id}">
-        <div class="tm">${esc(h.ll)}</div><div class="dot">🛬</div>
-        <div class="ct"><div class="t">Llegada · ${esc(h.t)}</div>
-        <div class="n">Salió el ${DIAS[parse(h.d).getDay()]} ${parse(h.d).getDate()} a las ${esc(h.h)}</div></div></div>`;
-    const tk = h.task && S.tasks.find(t => t.id === h.task);
-    return `<div class="ti ${past?'past':''}" data-hor="${h.id}">
-        <div class="tm">${h.h ? esc(h.h) : 'Todo el día'}${h.ll ? `<small>→ ${esc(h.ll)}${llegaDiaSig(h) ? '<sup>+1</sup>' : ''}</small>` : ''}</div>
-        <div class="dot">${tipo(h.tipo).emo}</div>
-        <div class="ct"><div class="t">${esc(h.t)}</div>
-          ${h.l ? `<div class="n">📍 ${esc(h.l)}</div>` : ''}
-          ${h.n ? `<div class="n">${esc(h.n)}</div>` : ''}
-          <div class="row">${past ? '' : `<span class="n" style="margin:0">${until(hTime(h))}</span><a class="cal2" href="${calUrl(h)}" target="_blank" rel="noopener" data-cal="1">📅 Al calendario</a>`}${tk ? `<span class="n" style="margin:0">· de «${esc(tk.t)}»</span>` : ''}</div>
-        </div></div>`;
-  }
-  function dayHTML(d){
-    const its = itemsOf(d), tks = S.tasks.filter(t => t.d === d).sort((a,b) => a.done - b.done);
-    if (!its.length && !tks.length) return `<section class="iday" id="day-${d}">
-      <div class="iday-h"><h3>${label(d)} <span style="font-weight:500;color:var(--mute);font-size:13px;text-transform:none">· libre</span></h3>
-      <div style="display:flex;gap:6px;align-items:center">${badge(d)}<button class="badge" data-addplan="${d}" style="cursor:pointer">+</button></div></div></section>`;
-    return `<section class="iday" id="day-${d}">
-      <div class="iday-h"><h3>${label(d)}</h3>${badge(d)}</div>
-      ${its.length ? `<div class="tl">${its.map(tiHTML).join('')}</div>` : ''}
-      ${tks.length ? `<div class="itasks"><div class="lbl2">Para hacer · ${tks.filter(t=>!t.done).length} de ${tks.length}</div>${tks.map(t => taskHTML(t)).join('')}</div>` : ''}
-      <button class="addplan" data-addplan="${d}">+ Agregar horario este día</button>
-    </section>`;
-  }
-
-  $('horas').innerHTML = nextHTML(true)
-    + `<div class="days-nav">${shown.map(d => { const x = parse(d); const trip = d >= tr.start && d <= tr.end;
-        return `<button class="dchip ${trip?'trip':''} ${d===t0?'today':''}" data-jump="${d}">${DIAS[x.getDay()].slice(0,3)}<b>${x.getDate()}</b>${MESES[x.getMonth()]}</button>`; }).join('')}</div>`
-    + (pastDays.length ? `<button class="linkbtn" id="togglePast" style="margin-top:0">${showPastDays ? 'Ocultar los días anteriores' : `Ver los días anteriores (${pastDays.length})`}</button>` : '')
-    + shown.map(dayHTML).join('')
-    + `<button class="btn ghost" id="addHor">+ Agregar horario</button>`
-    + `<p style="color:var(--mute);font-size:13px;text-align:center;margin:12px 8px 0;line-height:1.4">Tocá «📅 Al calendario» para que el celu te avise aunque Wiaje esté cerrada.</p>`;
 }
 
 function render(){
   renderHeader();
   document.querySelectorAll('.view').forEach(v => v.classList.remove('on'));
-  document.querySelectorAll('nav [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === view || (view==='cat' && b.dataset.go==='listas')));
+  document.querySelectorAll('nav [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === view || (view==='todas' && b.dataset.go==='hoy')));
+  document.body.dataset.view = view;
   if (view === 'hoy'){ $('v-hoy').classList.add('on'); renderHoy(); }
   if (view === 'todas'){ $('v-hoy').classList.add('on'); renderTodas(); }
-  if (view === 'listas'){ $('v-listas').classList.add('on'); renderListas(); }
-  if (view === 'cat'){ $('v-cat').classList.add('on'); renderCat(); }
   if (view === 'viaje'){ $('v-viaje').classList.add('on'); renderViaje(); }
   if (view === 'hor'){ $('v-hor').classList.add('on'); renderHor(); }
+  if (view === 'config'){ $('v-config').classList.add('on'); renderConfig(); }
 }
 
 /* Aviso con deshacer */
@@ -889,27 +972,26 @@ function openHor(hor, taskId, presetDate){
 }
 function closeSheet(){ $('scrim').classList.remove('on'); $('sheet').classList.remove('on'); document.activeElement && document.activeElement.blur(); }
 $('scrim').onclick = closeSheet;
-$('addBtn').onclick = () => { buzz(); if (view === 'hor') openHor(null, ''); else openSheet(null, view==='cat' ? openCat : null); };
+$('addBtn').onclick = () => { buzz(); if (view === 'hor') openHor(null, '', itDay); else openSheet(null, filter !== 'todas' ? filter : null); };
 
 /* Toques */
 document.addEventListener('click', e => {
   if (e.target.closest('[data-cal]')) return;   // el enlace al calendario se abre solo
   const chk = e.target.closest('[data-check]'); if (chk){ toggle(chk.dataset.check); return; }
+  const hd = e.target.closest('[data-hday]'); if (hd){ goDay(hd.dataset.hday); return; }
+  const dy = e.target.closest('[data-day]'); if (dy){ if (dy.dataset.day) goDay(dy.dataset.day); return; }
+  const gm = e.target.closest('[data-group]'); if (gm){ groupMode = gm.dataset.group; render(); return; }
   const ho = e.target.closest('[data-hor]'); if (ho){ openHor(S.hor.find(h => h.id === ho.dataset.hor)); return; }
   if (e.target.id === 'addHor'){ openHor(null, ''); return; }
   const ap = e.target.closest('[data-addplan]'); if (ap){ openHor(null, '', ap.dataset.addplan); return; }
-  const jp = e.target.closest('[data-jump]'); if (jp){ const el = $('day-' + jp.dataset.jump); if (el) el.scrollIntoView({behavior:'smooth', block:'start'}); return; }
-  if (e.target.id === 'togglePast'){ showPastDays = !showPastDays; render(); return; }
   const ed = e.target.closest('[data-edit]'); if (ed){ openSheet(S.tasks.find(t => t.id === ed.dataset.edit)); return; }
   const go = e.target.closest('[data-go]'); if (go){ view = go.dataset.go; window.scrollTo({top:0}); render(); return; }
-  const f = e.target.closest('[data-filter]'); if (f){ filter = f.dataset.filter; render(); return; }
-  const c = e.target.closest('[data-cat]'); if (c){ openCat = c.dataset.cat; view = 'cat'; window.scrollTo({top:0}); render(); return; }
+  const f = e.target.closest('[data-filter]'); if (f){ filter = (filter === f.dataset.filter ? 'todas' : f.dataset.filter); render(); return; }
   const ai = e.target.closest('[data-addin]'); if (ai){ openSheet(null, ai.dataset.addin); return; }
-  if (e.target.id === 'backCat'){ view = 'listas'; render(); return; }
   if (e.target.id === 'saveTrip'){
-    const dest = $('fDest').value.trim() || S.trip.dest, st = $('fStart').value, en = $('fEnd').value;
+    const dest = $('fDest').value.trim() || S.trip.dest, name = $('fName').value.trim(), st = $('fStart').value, en = $('fEnd').value;
     if (st && en && diff(st, en) < 0){ toast('La vuelta tiene que ser después de la ida'); return; }
-    Object.assign(S.trip, {dest, start: st || S.trip.start, end: en || S.trip.end}); S.tripU = Date.now(); changed(); render(); toast('Viaje guardado ✓'); return;
+    Object.assign(S.trip, {name, dest, start: st || S.trip.start, end: en || S.trip.end}); S.tripU = Date.now(); changed(); render(); toast('Viaje guardado ✓'); return;
   }
   if (e.target.closest('#loginBtn') || e.target.id === 'loginBtn2'){ doLogin(); return; }
   if (e.target.id === 'loginAlt'){ Store.redireccion(); return; }
@@ -920,29 +1002,28 @@ document.addEventListener('click', e => {
     if (!confirm('¿Cerrar sesión? Se cierra también en WASTOS y Witácora. Las tareas quedan guardadas en el celu y en la planilla.')) return;
     Store.logout(); setSync('off'); render(); return;
   }
-  if (e.target.id === 'reset'){
-    if (!confirm('¿Volver a la lista original? Se pierden las tareas que agregaste y lo que tachaste' + (Store.logueado() ? ', también en la planilla.' : '.'))) return;
-    const now = Date.now(), gone = {};
-    S.tasks.forEach(t => { gone[t.id] = now; });
-    const old = S;
-    S = fresh(now); S.gone = gone; S.tasks.forEach(t => delete S.gone[t.id]); S.lastSync = old.lastSync; S.hor = old.hor;
-    view = 'hoy'; changed(); render();
-    toast('Lista restablecida');
+  if (e.target.id === 'newTrip'){
+    if (!confirm(`¿Borrar las ${S.tasks.length} tareas y los ${S.hor.length} horarios${Store.logueado() ? ', también de la planilla' : ''}? No se puede deshacer.`)) return;
+    const now = Date.now();
+    S.tasks.forEach(t => { S.gone[t.id] = now; }); S.hor.forEach(h => { S.gone[h.id] = now; });
+    S.tasks = []; S.hor = []; itDay = null; filter = 'todas';
+    changed(); render(); toast('Listo: a armar el viaje nuevo');
   }
 });
 
-/* Puerta a las apps de Wawapps */
-function appsHTML(){
-  return `<div class="app here"><img src="icons/icon-192.png" alt=""><div><div class="name">Wiaje</div><div class="sub">Estás acá</div></div></div>`
-    + APPS.map(a => `<a class="app" href="${a.url}"><img src="${a.icon}" alt="" onerror="this.style.visibility='hidden'"><div><div class="name">${esc(a.name)}</div><div class="sub">${esc(a.sub)}</div></div><span class="go">›</span></a>`).join('');
-}
-function openApps(){
-  $('sheet').innerHTML = `<div class="grab"></div><h2>Tus apps</h2>
-    <p style="color:var(--mute);font-size:14px;margin:0 0 6px">${Store.logueado() ? 'Con la sesión abierta, entrás directo a cualquiera.' : 'Entrando con Google acá, quedás adentro de las tres.'}</p>
-    ${appsHTML()}
-    ${Store.logueado() ? '' : '<button class="btn" id="loginBtn2">Entrar con Google</button>'}`;
-  $('scrim').classList.add('on'); $('sheet').classList.add('on');
-}
+/* Deslizar para cambiar de día en el itinerario */
+(function(){
+  let x0 = null, y0 = 0;
+  $('horas').addEventListener('touchstart', e => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; }, {passive:true});
+  $('horas').addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+    if (Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx) * 0.7) return;
+    if (e.target.closest('.days-nav')) return;
+    const list = itDays(), i = list.indexOf(itDay), next = list[i + (dx < 0 ? 1 : -1)];
+    if (next){ itDay = next; renderHor(); const pg = $('dpage'); pg.classList.add(dx < 0 ? 'in-r' : 'in-l'); }
+  }, {passive:true});
+})();
 
 /* Al volver a la app: redibuja (por si cambió el día) y trae lo de la planilla */
 document.addEventListener('visibilitychange', () => { if (!document.hidden){ render(); renderSync(); if (Store.logueado()) sync(); } });
