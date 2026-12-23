@@ -150,6 +150,9 @@
   .hcard{display:flex;gap:12px;background:linear-gradient(155deg,#2c0d66,#3d1691);border-radius:16px;padding:13px 14px;margin:8px 0;align-items:flex-start}
   .hcard.past{opacity:.45}
   .hcard .hr{font-family:"DM Serif Display",serif;font-size:24px;line-height:1;min-width:62px;color:var(--sun);padding-top:2px}
+  .hcard .hr .ll{display:block;font-family:Figtree,sans-serif;font-size:13px;color:var(--lake);font-weight:700;margin-top:4px}
+  .hcard .hr sup,.llbig sup{font-size:.6em;margin-left:1px}
+  .llbig{font-size:22px;color:var(--tx);opacity:.85}
   .hcard .hr small{display:block;font-family:Figtree,sans-serif;font-size:11px;color:var(--mute);margin-top:4px}
   .hcard .body{flex:1;min-width:0}
   .hcard .cal{flex:none;width:38px;height:38px;border-radius:12px;background:var(--card2);display:grid;place-items:center;font-size:18px;text-decoration:none}
@@ -314,9 +317,9 @@ const TIPOS = [
 const tipo = id => TIPOS.find(x => x.id === id) || TIPOS[4];
 const SEED_H = [
   ['h01','Otro','Salir de casa para la terminal','2026-12-24','12:00','','Con el bolso y los regalos.','t28'],
-  ['h02','Micro','Micro Rosario → Pergamino','2026-12-24','13:00','Terminal de Ómnibus Rosario','','t28'],
+  ['h02','Micro','Micro Rosario → Pergamino (Arito)','2026-12-24','13:00','Terminal de Rosario (Cafferata 702)','Reserva 30864116 (Central de Pasajes). E-ticket en el mail; llevar DNI.','t28','15:20'],
 ];
-const freshH = (u = 0) => SEED_H.map(([id,tipo,t,d,h,l,n,task]) => ({id, tipo, t, d, h, l, n, task, u}));
+const freshH = (u = 0) => SEED_H.map(([id,tipo,t,d,h,l,n,task,ll]) => ({id, tipo, t, d, h, l, n, task, ll: ll || '', u}));
 const uid = () => 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 // u = cuándo se cambió por última vez (ms). Las tareas de arranque tienen los mismos ID que la planilla.
 function fresh(u = 0){
@@ -372,7 +375,7 @@ function mergeList(localList, remoteList, conv){
 }
 function merge(remote){
   const t = mergeList(S.tasks, remote.tasks, r => ({id:r.id, c:catByName(r.cat), t:r.t, d:r.d, n:r.n, done:r.done, doneAt:r.doneAt, u:r.u}));
-  const h = mergeList(S.hor, remote.hor || [], r => ({id:r.id, tipo:tipo(r.tipo).id, t:r.t, d:r.d, h:r.h, l:r.l, n:r.n, task:r.task, u:r.u}));
+  const h = mergeList(S.hor, remote.hor || [], r => ({id:r.id, tipo:tipo(r.tipo).id, t:r.t, d:r.d, h:r.h, ll:r.ll, l:r.l, n:r.n, task:r.task, u:r.u}));
   let push = t.push || h.push;
   let trip = S.trip, tripU = S.tripU;
   if (S.tripU > remote.trip.u || !remote.trip.dest) push = true;
@@ -444,6 +447,9 @@ const $ = id => document.getElementById(id);
 function hTime(h){ const [y,m,d] = h.d.split('-').map(Number); const [hh,mm] = (h.h || '23:59').split(':').map(Number); return new Date(y, m-1, d, hh, mm).getTime(); }
 const horOrden = (a, b) => (a.d + (a.h||'99')).localeCompare(b.d + (b.h||'99'));
 const upcoming = () => S.hor.filter(h => h.d && hTime(h) >= Date.now() - 15*60e3).sort(horOrden);
+// Llegada: si es más temprano que la salida, es al día siguiente
+const llegaDiaSig = h => !!(h.h && h.ll && h.ll < h.h);
+function llegaTxt(h){ return h.ll ? `llega ${h.ll}${llegaDiaSig(h) ? ' (+1 día)' : ''}` : ''; }
 function until(ms){
   const m = Math.round((ms - Date.now()) / 60e3);
   if (m < 0) return 'ahora';
@@ -456,13 +462,15 @@ function until(ms){
 function whenTxt(h){
   const k = diff(today(), h.d);
   const dia = k === 0 ? 'Hoy' : k === 1 ? 'Mañana' : `${DIAS[parse(h.d).getDay()]} ${parse(h.d).getDate()}`;
-  return `${dia}${h.h ? ' · ' + h.h + ' h' : ''}`;
+  return `${dia}${h.h ? ' · ' + h.h + (h.ll ? ' → ' + h.ll : '') + ' h' : ''}`;
 }
 function calUrl(h){
   const ymd = h.d.replace(/-/g, '');
   let dates;
   if (h.h){
-    const st = new Date(hTime(h)), en = new Date(hTime(h) + 60*60e3);
+    let en = new Date(hTime(h) + 60*60e3);
+    if (h.ll){ const [a,b] = h.ll.split(':').map(Number); en = new Date(hTime(h)); en.setHours(a, b, 0, 0); if (llegaDiaSig(h)) en.setDate(en.getDate() + 1); }
+    const st = new Date(hTime(h));
     const f = d => `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
     dates = f(st) + '/' + f(en);
   } else dates = ymd + '/' + addDays(h.d, 1).replace(/-/g, '');
@@ -474,7 +482,7 @@ function calUrl(h){
 function hcardHTML(h, showTask = true){
   const past = hTime(h) < Date.now() - 15*60e3, tk = h.task && S.tasks.find(t => t.id === h.task);
   return `<div class="hcard ${past?'past':''}" data-hor="${h.id}">
-    <div class="hr">${h.h ? esc(h.h) : '—'}<small>${tipo(h.tipo).emo} ${esc(h.tipo)}</small></div>
+    <div class="hr">${h.h ? esc(h.h) : '—'}${h.ll ? `<span class="ll">→ ${esc(h.ll)}${llegaDiaSig(h) ? '<sup>+1</sup>' : ''}</span>` : ''}<small>${tipo(h.tipo).emo} ${esc(h.tipo)}</small></div>
     <div class="body">
       <div class="t">${esc(h.t)}</div>
       ${h.l ? `<div class="n">📍 ${esc(h.l)}</div>` : ''}
@@ -495,7 +503,7 @@ function nextHTML(big = false){
       <div class="row"><div class="ico">${tipo(h.tipo).emo}</div>
         <div style="min-width:0"><div class="lbl">Lo próximo</div><div class="tt">${esc(h.t)}</div>
         <div class="when">${esc(whenTxt(h))}${h.l ? ' · 📍 ' + esc(h.l) : ''}</div></div></div>
-      ${h.h ? `<div class="clock">${esc(h.h)}</div>` : ''}
+      ${h.h ? `<div class="clock">${esc(h.h)}${h.ll ? `<span class="llbig"> → ${esc(h.ll)}${llegaDiaSig(h) ? '<sup>+1</sup>' : ''}</span>` : ''}</div>` : ''}
       <span class="cd">${until(hTime(h))}</span>
       ${h.n ? `<p style="color:var(--mute);font-size:14px;margin:10px 0 0">${esc(h.n)}</p>` : ''}
     </div>`;
@@ -758,7 +766,7 @@ function openHor(hor, taskId){
   const isNew = !hor;
   const tk = S.tasks.find(t => t.id === (hor ? hor.task : taskId));
   const h = hor || {tipo: /vuelo|check/i.test(tk ? tk.t : '') ? (/check-in del aloj/i.test(tk.t) ? 'Alojamiento' : /check/i.test(tk.t) ? 'Check-in' : 'Vuelo') : /micro|terminal|pasaje/i.test(tk ? tk.t : '') ? 'Micro' : /aloja/i.test(tk ? tk.t : '') ? 'Alojamiento' : 'Otro',
-                    t:'', d: tk && tk.d && diff(today(), tk.d) >= 0 ? tk.d : today(), h:'', l:'', n:'', task: taskId || ''};
+                    t:'', d: tk && tk.d && diff(today(), tk.d) >= 0 ? tk.d : today(), h:'', ll:'', l:'', n:'', task: taskId || ''};
   $('sheet').innerHTML = `
     <div class="grab"></div>
     <h2>${isNew ? 'Nuevo horario' : 'Editar horario'}</h2>
@@ -769,7 +777,11 @@ function openHor(hor, taskId){
     <input class="in" id="hT" value="${esc(h.t)}" placeholder="Ej: Vuelo Aeroparque → Bariloche" autocomplete="off">
     <div class="row2">
       <div><label class="f">Fecha</label><input class="in" type="date" id="hD" value="${h.d||''}"></div>
-      <div><label class="f">Hora</label><input class="in" type="time" id="hH" value="${h.h||''}" style="min-height:46px;color-scheme:dark"></div>
+      <div><label class="f">Sale</label><input class="in" type="time" id="hH" value="${h.h||''}" style="min-height:46px;color-scheme:dark"></div>
+    </div>
+    <div class="row2">
+      <div></div>
+      <div><label class="f">Llega (opcional)</label><input class="in" type="time" id="hLl" value="${h.ll||''}" style="min-height:46px;color-scheme:dark"></div>
     </div>
     <label class="f">Lugar (opcional)</label>
     <input class="in" id="hL" value="${esc(h.l)}" placeholder="Ej: Aeroparque, terminal, dirección…">
@@ -783,7 +795,7 @@ function openHor(hor, taskId){
     const t = $('hT').value.trim(), d = $('hD').value;
     if (!t){ $('hT').focus(); $('hT').style.borderColor = 'var(--danger)'; return; }
     if (!d){ $('hD').focus(); $('hD').style.borderColor = 'var(--danger)'; return; }
-    const data = {tipo:selK, t, d, h:$('hH').value, l:$('hL').value.trim(), n:$('hN').value.trim(), u:Date.now()};
+    const data = {tipo:selK, t, d, h:$('hH').value, ll:$('hLl').value, l:$('hL').value.trim(), n:$('hN').value.trim(), u:Date.now()};
     let saved;
     if (isNew){ saved = Object.assign({id:uid(), task: h.task}, data); S.hor.push(saved); }
     else saved = Object.assign(hor, data);

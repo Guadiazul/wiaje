@@ -6,7 +6,7 @@
  *    A ID · B Lista · C Tarea · D Para cuándo (AAAA-MM-DD) · E Nota · F Hecha · G Hecha el · H Actualizado (ms)
  *  - Pestaña "Viaje": B1 Destino · B2 Ida · B3 Vuelta · B4 Actualizado (ms)
  *  - Pestaña "Horarios", uno por fila:
- *    A ID · B Tipo · C Qué · D Fecha (AAAA-MM-DD) · E Hora (HH:MM) · F Lugar · G Nota · H Tarea (ID) · I Actualizado (ms)
+ *    A ID · B Tipo · C Qué · D Fecha (AAAA-MM-DD) · E Hora (HH:MM) · F Lugar · G Nota · H Tarea (ID) · I Actualizado (ms) · J Llega (HH:MM)
  *
  * El login es el mismo de WASTOS y Witácora (mismo sitio, mismo cliente, misma clave `mf_token`):
  * si entrás en una, las otras quedan abiertas durante una hora.
@@ -137,7 +137,7 @@
   function legible(ms) { if (!ms) return ''; const d = new Date(ms); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`; }
 
   async function cargar() {
-    const j = await req('GET', BASE + sid() + '/values:batchGet?ranges=' + enc('Tareas!A2:H') + '&ranges=' + enc('Viaje!B1:B4') + '&ranges=' + enc('Horarios!A2:I') + '&valueRenderOption=UNFORMATTED_VALUE');
+    const j = await req('GET', BASE + sid() + '/values:batchGet?ranges=' + enc('Tareas!A2:H') + '&ranges=' + enc('Viaje!B1:B4') + '&ranges=' + enc('Horarios!A2:J') + '&valueRenderOption=UNFORMATTED_VALUE');
     const [rt, rv, rh] = j.valueRanges || [];
     const tasks = (rt.values || []).filter(r => r && txt(r[2])).map(r => ({
       id: txt(r[0]), cat: txt(r[1]), t: txt(r[2]), d: fecha(r[3]), n: txt(r[4]),
@@ -146,7 +146,7 @@
     const v = (rv && rv.values) || [];
     const trip = { dest: txt(v[0] && v[0][0]), start: fecha(v[1] && v[1][0]), end: fecha(v[2] && v[2][0]), u: Number(v[3] && v[3][0]) || 0 };
     const hor = ((rh && rh.values) || []).filter(r => r && txt(r[2])).map(r => ({
-      id: txt(r[0]), tipo: txt(r[1]), t: txt(r[2]), d: fecha(r[3]), h: hora(r[4]), l: txt(r[5]), n: txt(r[6]), task: txt(r[7]), u: Number(r[8]) || 0,
+      id: txt(r[0]), tipo: txt(r[1]), t: txt(r[2]), d: fecha(r[3]), h: hora(r[4]), l: txt(r[5]), n: txt(r[6]), task: txt(r[7]), u: Number(r[8]) || 0, ll: hora(r[9]),
     }));
     return { tasks, trip, hor };
   }
@@ -154,8 +154,8 @@
   // Escribe todo de nuevo (son pocas filas): borra las tareas y vuelve a cargarlas.
   async function guardarTodo(tasks, trip, hor) {
     const filas = tasks.map(t => [t.id, t.cat, t.t, t.d || '', t.n || '', !!t.done, legible(t.doneAt), String(t.u || 0)]);
-    const filasH = (hor || []).map(h => [h.id, h.tipo, h.t, h.d || '', h.h || '', h.l || '', h.n || '', h.task || '', String(h.u || 0)]);
-    await req('POST', BASE + sid() + '/values:batchClear', { ranges: ['Tareas!A2:H', 'Horarios!A2:I'] });
+    const filasH = (hor || []).map(h => [h.id, h.tipo, h.t, h.d || '', h.h || '', h.l || '', h.n || '', h.task || '', String(h.u || 0), h.ll || '']);
+    await req('POST', BASE + sid() + '/values:batchClear', { ranges: ['Tareas!A2:H', 'Horarios!A2:J'] });
     await req('POST', BASE + sid() + '/values:batchUpdate', {
       valueInputOption: 'RAW',
       data: [
