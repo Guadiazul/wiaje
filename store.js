@@ -8,7 +8,7 @@
  *  - Pestaña "Horarios", uno por fila:
  *    A ID · B Tipo · C Qué · D Fecha (AAAA-MM-DD) · E Hora (HH:MM) · F Lugar · G Nota · H Tarea (ID) · I Actualizado (ms) · J Llega (HH:MM)
  *
- * El login es el mismo de WASTOS y Witácora (mismo sitio, mismo cliente, misma clave `mf_token`):
+ * El login es el mismo de Wastos y Witácora (mismo sitio, mismo cliente, misma clave `mf_token`):
  * si entrás en una, las otras quedan abiertas durante una hora.
  * Además de la ventana de Google, Wiaje puede entrar por redirección (sin ventana), para los
  * navegadores que no dejan abrir ventanas. Para eso, https://guadiazul.github.io/wiaje/ tiene que
