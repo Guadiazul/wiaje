@@ -147,6 +147,39 @@
   .next.big .row{display:flex;gap:14px;align-items:center}
   .next.big .clock{font-family:"DM Serif Display",serif;font-size:40px;line-height:1;margin-top:12px;color:var(--lake)}
   .next.big .cd{display:inline-block;margin-top:8px;background:var(--sun);color:#1a0f05;font-weight:700;font-size:13px;padding:5px 10px;border-radius:99px}
+  /* Itinerario por día */
+  .days-nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 6px;padding:4px 16px 10px}
+  .days-nav::-webkit-scrollbar{display:none}
+  .dchip{flex:none;display:flex;flex-direction:column;align-items:center;min-width:52px;padding:7px 8px;border-radius:14px;background:var(--card2);border:1px solid var(--line);font-size:11px;color:var(--mute);line-height:1.15}
+  .dchip b{font-size:18px;color:var(--tx);font-weight:700}
+  .dchip.trip{border-color:rgba(163,230,53,.5)}
+  .dchip.today{background:var(--sun);border-color:var(--sun);color:#fff}
+  .dchip.today b{color:#fff}
+  .iday{margin:18px 0 6px;scroll-margin-top:12px}
+  .iday-h{display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(255,255,255,.07);border-radius:12px;padding:9px 12px}
+  .iday-h h3{margin:0;font-size:14px;font-weight:700;text-transform:capitalize}
+  .badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;white-space:nowrap;background:rgba(255,255,255,.1);color:var(--mute)}
+  .badge.trip{background:rgba(163,230,53,.18);color:var(--lake)}
+  .badge.today{background:var(--sun);color:#fff}
+  .tl{position:relative;margin:4px 0 0}
+  .tl::before{content:'';position:absolute;left:79px;top:14px;bottom:14px;width:3px;border-radius:3px;background:rgba(163,230,53,.35)}
+  .ti{display:grid;grid-template-columns:62px 36px 1fr;gap:0 6px;align-items:start;padding:10px 0;position:relative;cursor:pointer}
+  .ti .tm{text-align:right;font-weight:700;font-size:15px;padding-top:7px;line-height:1.15}
+  .ti .tm small{display:block;font-weight:600;font-size:12px;color:var(--lake);margin-top:3px}
+  .ti .tm sup{font-size:.7em}
+  .ti .dot{width:36px;height:36px;border-radius:50%;background:var(--bg);border:3px solid var(--lake);display:grid;place-items:center;font-size:16px;position:relative;z-index:1}
+  .ti.past{opacity:.5}
+  .ti.arr .dot{border-color:var(--sun)}
+  .ti .ct{min-width:0;padding:5px 0 0 4px}
+  .ti .ct .t{color:var(--tx)}
+  .ti .ct .n{margin-top:2px}
+  .ti .ct .row{display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap}
+  .ti .ct .cal2{font-size:12.5px;color:var(--mute);text-decoration:none;background:var(--card2);padding:4px 9px;border-radius:99px}
+  .itasks{margin:4px 0 0 0}
+  .itasks .lbl2{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700;margin:10px 4px 2px}
+  .iday + .iday{margin-top:12px}
+  .addplan{display:block;margin:4px auto 0;color:var(--mute);font-size:13.5px;padding:6px 0;text-decoration:underline}
+  .free{color:var(--mute);font-size:14px;margin:8px 4px 0}
   .hcard{display:flex;gap:12px;background:linear-gradient(155deg,#2c0d66,#3d1691);border-radius:16px;padding:13px 14px;margin:8px 0;align-items:flex-start}
   .hcard.past{opacity:.45}
   .hcard .hr{font-family:"DM Serif Display",serif;font-size:24px;line-height:1;min-width:62px;color:var(--sun);padding-top:2px}
@@ -254,7 +287,7 @@
   <button class="add wa-fab" id="addBtn" aria-label="Agregar">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
   <button data-go="hor" class="wa-tab">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Horarios</button>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Itinerario</button>
   <button data-go="viaje" class="wa-tab">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6-11 4 7 2-3 6 7z"/><circle cx="17" cy="6" r="2.5"/></svg>Viaje</button>
 </nav>
@@ -654,22 +687,66 @@ function renderViaje(){
     </div>`;
 }
 
+let showPastDays = false;
 function renderHor(){
-  const all = [...S.hor].sort(horOrden);
-  const fut = all.filter(h => !h.d || hTime(h) >= Date.now() - 15*60e3), past = all.filter(h => h.d && hTime(h) < Date.now() - 15*60e3);
-  const groups = [];
-  for (const h of fut){
-    const g = h.d ? dayLabel(h.d) : 'Sin fecha';
-    let last = groups[groups.length-1];
-    if (!last || last.g !== g) groups.push(last = {g, items:[]});
-    last.items.push(h);
+  const t0 = today(), tr = S.trip;
+  // Días: los del viaje, más cualquier otro día con horarios o tareas
+  const days = new Set();
+  for (let i = 0, n = diff(tr.start, tr.end); i <= n && i < 60; i++) days.add(addDays(tr.start, i));
+  S.hor.forEach(h => { if (h.d){ days.add(h.d); if (llegaDiaSig(h)) days.add(addDays(h.d, 1)); } });
+  S.tasks.forEach(t => { if (t.d) days.add(t.d); });
+  const list = [...days].sort();
+  const pastDays = list.filter(d => d < t0), shown = showPastDays ? list : list.filter(d => d >= t0);
+
+  const label = d => { const x = parse(d); return `${DIAS[x.getDay()]} ${x.getDate()} ${MESES[x.getMonth()]}`; };
+  const badge = d => {
+    if (d === t0) return '<span class="badge today">Hoy</span>';
+    if (d >= tr.start && d <= tr.end) return `<span class="badge trip">🏔️ Día ${diff(tr.start, d) + 1} de ${diff(tr.start, tr.end) + 1}</span>`;
+    return `<span class="badge">${d < tr.start ? 'Antes del viaje' : 'Después del viaje'}</span>`;
+  };
+
+  function itemsOf(d){
+    const out = [];
+    S.hor.filter(h => h.d === d).forEach(h => out.push({k: h.h || '', h}));
+    S.hor.filter(h => h.d && llegaDiaSig(h) && addDays(h.d, 1) === d).forEach(h => out.push({k: h.ll, h, arr: true}));
+    return out.sort((a, b) => (a.k || '').localeCompare(b.k || ''));
   }
+  function tiHTML(it){
+    const h = it.h, past = (it.arr ? (() => { const [a,b] = h.ll.split(':').map(Number); const x = parse(addDays(h.d,1)); x.setHours(a,b); return x.getTime(); })() : hTime(h)) < Date.now() - 15*60e3;
+    if (it.arr) return `<div class="ti arr ${past?'past':''}" data-hor="${h.id}">
+        <div class="tm">${esc(h.ll)}</div><div class="dot">🛬</div>
+        <div class="ct"><div class="t">Llegada · ${esc(h.t)}</div>
+        <div class="n">Salió el ${DIAS[parse(h.d).getDay()]} ${parse(h.d).getDate()} a las ${esc(h.h)}</div></div></div>`;
+    const tk = h.task && S.tasks.find(t => t.id === h.task);
+    return `<div class="ti ${past?'past':''}" data-hor="${h.id}">
+        <div class="tm">${h.h ? esc(h.h) : 'Todo el día'}${h.ll ? `<small>→ ${esc(h.ll)}${llegaDiaSig(h) ? '<sup>+1</sup>' : ''}</small>` : ''}</div>
+        <div class="dot">${tipo(h.tipo).emo}</div>
+        <div class="ct"><div class="t">${esc(h.t)}</div>
+          ${h.l ? `<div class="n">📍 ${esc(h.l)}</div>` : ''}
+          ${h.n ? `<div class="n">${esc(h.n)}</div>` : ''}
+          <div class="row">${past ? '' : `<span class="n" style="margin:0">${until(hTime(h))}</span><a class="cal2" href="${calUrl(h)}" target="_blank" rel="noopener" data-cal="1">📅 Al calendario</a>`}${tk ? `<span class="n" style="margin:0">· de «${esc(tk.t)}»</span>` : ''}</div>
+        </div></div>`;
+  }
+  function dayHTML(d){
+    const its = itemsOf(d), tks = S.tasks.filter(t => t.d === d).sort((a,b) => a.done - b.done);
+    if (!its.length && !tks.length) return `<section class="iday" id="day-${d}">
+      <div class="iday-h"><h3>${label(d)} <span style="font-weight:500;color:var(--mute);font-size:13px;text-transform:none">· libre</span></h3>
+      <div style="display:flex;gap:6px;align-items:center">${badge(d)}<button class="badge" data-addplan="${d}" style="cursor:pointer">+</button></div></div></section>`;
+    return `<section class="iday" id="day-${d}">
+      <div class="iday-h"><h3>${label(d)}</h3>${badge(d)}</div>
+      ${its.length ? `<div class="tl">${its.map(tiHTML).join('')}</div>` : ''}
+      ${tks.length ? `<div class="itasks"><div class="lbl2">Para hacer · ${tks.filter(t=>!t.done).length} de ${tks.length}</div>${tks.map(t => taskHTML(t)).join('')}</div>` : ''}
+      <button class="addplan" data-addplan="${d}">+ Agregar horario este día</button>
+    </section>`;
+  }
+
   $('horas').innerHTML = nextHTML(true)
-    + (fut.length ? groups.map(g => `<div class="group ${g.g==='Hoy'?'today':''}"><h3>${esc(g.g)}</h3><span>${g.items.length}</span></div>${g.items.map(h => hcardHTML(h)).join('')}`).join('')
-      : `<div class="empty"><div class="big">🕐</div><p>No hay horarios por venir.<br>Cargalos desde una tarea (vuelo, micro, check-in…) o con el botón de abajo.</p></div>`)
+    + `<div class="days-nav">${shown.map(d => { const x = parse(d); const trip = d >= tr.start && d <= tr.end;
+        return `<button class="dchip ${trip?'trip':''} ${d===t0?'today':''}" data-jump="${d}">${DIAS[x.getDay()].slice(0,3)}<b>${x.getDate()}</b>${MESES[x.getMonth()]}</button>`; }).join('')}</div>`
+    + (pastDays.length ? `<button class="linkbtn" id="togglePast" style="margin-top:0">${showPastDays ? 'Ocultar los días anteriores' : `Ver los días anteriores (${pastDays.length})`}</button>` : '')
+    + shown.map(dayHTML).join('')
     + `<button class="btn ghost" id="addHor">+ Agregar horario</button>`
-    + `<p style="color:var(--mute);font-size:13px;text-align:center;margin:12px 8px 0;line-height:1.4">Tocá 📅 para pasarlo al calendario del celu: así te avisa aunque Wiaje esté cerrada.</p>`
-    + (past.length ? `<div class="group" style="margin-top:22px"><h3>Ya pasaron</h3><span>${past.length}</span></div>${past.reverse().map(h => hcardHTML(h)).join('')}` : '');
+    + `<p style="color:var(--mute);font-size:13px;text-align:center;margin:12px 8px 0;line-height:1.4">Tocá «📅 Al calendario» para que el celu te avise aunque Wiaje esté cerrada.</p>`;
 }
 
 function render(){
@@ -762,11 +839,11 @@ function openSheet(task, presetCat){
   $('scrim').classList.add('on'); $('sheet').classList.add('on');
   if (isNew) setTimeout(() => $('sT').focus(), 320);
 }
-function openHor(hor, taskId){
+function openHor(hor, taskId, presetDate){
   const isNew = !hor;
   const tk = S.tasks.find(t => t.id === (hor ? hor.task : taskId));
   const h = hor || {tipo: /vuelo|check/i.test(tk ? tk.t : '') ? (/check-in del aloj/i.test(tk.t) ? 'Alojamiento' : /check/i.test(tk.t) ? 'Check-in' : 'Vuelo') : /micro|terminal|pasaje/i.test(tk ? tk.t : '') ? 'Micro' : /aloja/i.test(tk ? tk.t : '') ? 'Alojamiento' : 'Otro',
-                    t:'', d: tk && tk.d && diff(today(), tk.d) >= 0 ? tk.d : today(), h:'', ll:'', l:'', n:'', task: taskId || ''};
+                    t:'', d: presetDate || (tk && tk.d && diff(today(), tk.d) >= 0 ? tk.d : today()), h:'', ll:'', l:'', n:'', task: taskId || ''};
   $('sheet').innerHTML = `
     <div class="grab"></div>
     <h2>${isNew ? 'Nuevo horario' : 'Editar horario'}</h2>
@@ -820,6 +897,9 @@ document.addEventListener('click', e => {
   const chk = e.target.closest('[data-check]'); if (chk){ toggle(chk.dataset.check); return; }
   const ho = e.target.closest('[data-hor]'); if (ho){ openHor(S.hor.find(h => h.id === ho.dataset.hor)); return; }
   if (e.target.id === 'addHor'){ openHor(null, ''); return; }
+  const ap = e.target.closest('[data-addplan]'); if (ap){ openHor(null, '', ap.dataset.addplan); return; }
+  const jp = e.target.closest('[data-jump]'); if (jp){ const el = $('day-' + jp.dataset.jump); if (el) el.scrollIntoView({behavior:'smooth', block:'start'}); return; }
+  if (e.target.id === 'togglePast'){ showPastDays = !showPastDays; render(); return; }
   const ed = e.target.closest('[data-edit]'); if (ed){ openSheet(S.tasks.find(t => t.id === ed.dataset.edit)); return; }
   const go = e.target.closest('[data-go]'); if (go){ view = go.dataset.go; window.scrollTo({top:0}); render(); return; }
   const f = e.target.closest('[data-filter]'); if (f){ filter = f.dataset.filter; render(); return; }
